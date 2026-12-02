@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\KosListing;
 use App\Models\ThriftProduct;
+use Illuminate\Support\Facades\Cache;
 
 class HomeController extends Controller
 {
@@ -24,11 +25,14 @@ class HomeController extends Controller
 
         $categories = Category::orderBy('name')->get();
 
-        $stats = [
-            'kos' => KosListing::where('is_available', true)->count(),
-            'thrift' => ThriftProduct::where('is_sold', false)->count(),
-            'categories' => $categories->count(),
-        ];
+        // Cache stats for 5 minutes to reduce DB load
+        $stats = Cache::remember('home_stats', 300, function () use ($categories) {
+            return [
+                'kos' => KosListing::where('is_available', true)->count(),
+                'thrift' => ThriftProduct::where('is_sold', false)->count(),
+                'categories' => $categories->count(),
+            ];
+        });
 
         return view('home.index', compact('kosListings', 'thriftProducts', 'categories', 'stats'));
     }
