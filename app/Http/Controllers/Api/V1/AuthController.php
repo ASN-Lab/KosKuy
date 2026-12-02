@@ -45,7 +45,7 @@ class AuthController extends Controller
             'success' => true,
             'message' => 'Registrasi berhasil',
             'data' => [
-                'user' => $user->load('role'),
+                'user' => $user->only(['id', 'name', 'email', 'role', 'phone']),
                 'token' => $token,
             ],
         ], 201);
