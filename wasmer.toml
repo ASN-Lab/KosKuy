@@ -1,8 +1,19 @@
 [package]
-name = "koskuy"
-version = "0.1.0"
-authors = ["Student <student@example.com>"]
+name = "asn-lab/koskuy-app"
+version = "0.1.11"
 description = "KosKuy - Student Housing and Thrift Marketplace"
+private = true
 
 [dependencies]
-# Dependencies would go here if we were using specific wasmer modules.
+"php/php" = ">=8.3.400"
+
+[fs]
+"/app" = "."
+
+[[command]]
+name = "run"
+module = "php/php:php"
+runner = "wasi"
+
+[command.annotations.wasi]
+main-args = ["-t", "/app/public", "-S", "0.0.0.0:8080"]
