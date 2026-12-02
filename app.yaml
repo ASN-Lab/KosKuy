@@ -8,7 +8,7 @@ env:
   APP_ENV: production
   APP_DEBUG: "false"
   APP_TIMEZONE: Asia/Jakarta
-  APP_URL: https://koskuy-app.wasmer.app
+  APP_URL: https://www.koskuy.web.id
   APP_LOCALE: id
   APP_FALLBACK_LOCALE: en
   APP_FAKER_LOCALE: id_ID
