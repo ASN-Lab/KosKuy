@@ -119,15 +119,26 @@ final class Icons
     /**
      * Render an icon as an SVG string.
      */
-    public static function svg(string $name, string $class = 'size-5'): string
+    public static function svg(string $name, string $class = 'size-5', \Illuminate\View\ComponentAttributeBag|array|string $attrs = []): string
     {
         $icon = self::SET[$name] ?? self::SET['sparkles'];
 
         $strokeWidth = $icon['stroke'] === 'none' ? '0' : '1.5';
+        $extra = '';
+        if ($attrs instanceof \Illuminate\View\ComponentAttributeBag) {
+            $extra = $attrs->isEmpty() ? '' : ' ' . $attrs->toHtml();
+        } elseif (is_array($attrs)) {
+            foreach ($attrs as $k => $v) {
+                if ($v === false || $v === null) continue;
+                $extra .= ' ' . e($k) . ($v === true ? '' : '="' . e($v) . '"');
+            }
+        } elseif (is_string($attrs) && $attrs !== '') {
+            $extra = ' ' . $attrs;
+        }
 
         return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="' . $icon['fill'] . '"'
             . ' stroke="' . $icon['stroke'] . '" stroke-width="' . $strokeWidth . '"'
-            . ' stroke-linecap="round" stroke-linejoin="round" class="' . e($class) . '"'
+            . ' stroke-linecap="round" stroke-linejoin="round" class="' . e($class) . '"' . $extra
             . ' aria-hidden="true" focusable="false">' . $icon['inner'] . '</svg>';
     }
 
