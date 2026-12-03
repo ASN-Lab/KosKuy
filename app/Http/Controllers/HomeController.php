@@ -11,6 +11,9 @@ class HomeController extends Controller
 {
     public function index()
     {
+        if (KosListing::count() === 0 && ThriftProduct::count() === 0) {
+            try { (new \Database\Seeders\SampleContentSeeder())->run(); } catch (\Throwable $e) { \Log::error('Sample seed failed: '.$e->getMessage()); }
+        }
         $kosListings = KosListing::where('is_available', true)
             ->with(['images', 'facilities', 'owner'])
             ->latest()
