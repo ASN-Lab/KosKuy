@@ -28,12 +28,12 @@
                         <span class="text-[13px] font-semibold text-ink-600">Sekarang: {{ $stats['kos'] }} kos siap huni</span>
                     </div>
 
-                    <h1 class="reveal mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
+                    <h1 class="reveal mt-6 text-fluid-h1 font-extrabold tracking-tight text-ink-900">
                         Kos <span class="gradient-text">impian</span>,<br>
                         thrift <span class="gradient-text">pilihan</span>.
                     </h1>
 
-                    <p class="reveal lede mt-6 max-w-xl text-base sm:text-lg">
+                    <p class="reveal lede mt-6 max-w-xl text-fluid-p">
                         Satu tempat untuk cari kos dan barang bekas berkualitas —
                         <span class="font-semibold text-ink-700">gratis</span>, tanpa perantara,
                         langsung chat pemiliknya. Dibuat oleh mahasiswa, untuk mahasiswa.
