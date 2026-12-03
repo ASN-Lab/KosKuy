@@ -23,7 +23,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-ink-50 text-ink-700 antialiased">
+<body class="min-h-screen overflow-x-clip bg-ink-50 text-ink-700 antialiased">
 
     @include('partials.flash')
 
