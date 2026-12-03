@@ -356,14 +356,20 @@
        stays fully readable if the bundle fails to load. */
     @media (scripting: enabled) {
         .reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: opacity, transform;
+            /* Fallback: ensure visibility */
+            opacity: 1;
+            transform: none;
         }
-
-        .reveal.is-visible { opacity: 1; transform: none; }
+        @media (scripting: enabled) {
+            .reveal {
+                opacity: 0;
+                transform: translateY(22px);
+                transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                            transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+                will-change: opacity, transform;
+            }
+            .reveal.is-visible { opacity: 1; transform: none; }
+        }
     }
 
     /* ---------- Marquee ---------- */
