@@ -110,3 +110,9 @@ Route::middleware('auth')->group(function () {
         Route::patch('/products/{product}', [SellerController::class, 'toggleSold'])->name('products.toggle');
     });
 });
+
+// Temporary route to seed sample content. REMOVE AFTER RUNNING.
+Route::get('/admin/seed-sample-content', function () {
+    (new \Database\Seeders\SampleContentSeeder())->run();
+    return 'Sample content seeded. Remove this route now.';
+})->name('admin.seed.sample.content');

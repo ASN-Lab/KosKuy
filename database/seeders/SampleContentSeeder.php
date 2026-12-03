@@ -13,6 +13,7 @@ class SampleContentSeeder extends Seeder
 {
     public function run(): void
     {
+        if (KosListing::count() > 0 || ThriftProduct::count() > 0) return;
         $user = User::first();
         if (!$user) return;
 
