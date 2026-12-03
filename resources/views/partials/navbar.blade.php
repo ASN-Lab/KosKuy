@@ -10,8 +10,8 @@
     x-data="{ open: false, scrolled: false }"
     x-init="scrolled = window.scrollY > 12; window.addEventListener('scroll', () => scrolled = window.scrollY > 12, { passive: true })"
     @keydown.escape.window="open = false"
-    class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
-    :class="scrolled || open ? 'bg-white/85 shadow-[0_1px_0_rgb(16_24_40/0.06),0_10px_30px_-18px_rgb(16_24_40/0.35)] backdrop-blur-xl backdrop-saturate-150' : 'bg-transparent'"
+    class="fixed inset-x-0 top-0 z-50 bg-white/70 backdrop-blur-xl backdrop-saturate-150 shadow-[0_1px_0_rgb(16_24_40/0.06)] transition-all duration-300"
+    :class="scrolled || open ? 'bg-white/90 shadow-[0_1px_0_rgb(16_24_40/0.06),0_10px_30px_-18px_rgb(16_24_40/0.35)]' : 'bg-white/70 shadow-[0_1px_0_rgb(16_24_40/0.06)]'"
 >
     <div class="container-page">
         <div class="flex h-18 items-center justify-between gap-4 py-3.5">

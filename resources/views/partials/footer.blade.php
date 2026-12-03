@@ -18,8 +18,6 @@
     $legal = [
         ['label' => 'Kebijakan Privasi', 'href' => route('home') . '#legal'],
         ['label' => 'Syarat & Ketentuan', 'href' => route('home') . '#legal'],
-        ['label' => 'Admin Panel', 'href' => url('/admin')],
-        ['label' => 'API v1', 'href' => url('/api/v1/kos')],
     ];
 @endphp
 

@@ -136,3 +136,7 @@ if (document.readyState === 'loading') {
 } else {
     reveal();
 }
+// Safety fallback
+setTimeout(() => {
+    document.querySelectorAll('.reveal:not(.is-visible)').forEach(el => el.classList.add('is-visible'));
+}, 2000);
