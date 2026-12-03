@@ -20,7 +20,7 @@
                 <x-ui.logo class="size-10 transition-transform duration-300 group-hover:scale-105" />
                 <span class="flex flex-col leading-none">
                     <span class="font-display text-xl font-extrabold tracking-tight text-ink-900">KosKuy</span>
-                    <span class="mt-0.5 text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Kos &amp; Thrift</span>
+                    <span class="mt-0.5 hidden text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase sm:block">Kos &amp; Thrift</span>
                 </span>
             </a>
 

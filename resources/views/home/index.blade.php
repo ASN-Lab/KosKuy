@@ -29,7 +29,7 @@
                     </div>
 
                     <h1 class="reveal mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
-                        Kos<span class="gradient-text">impian</span>,<br>
+                        Kos <span class="gradient-text">impian</span>,<br>
                         thrift <span class="gradient-text">pilihan</span>.
                     </h1>
 
