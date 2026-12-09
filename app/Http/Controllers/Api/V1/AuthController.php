@@ -8,7 +8,6 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -19,6 +18,7 @@ class AuthController extends Controller
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
             'phone' => 'nullable|string|max:20',
+            'role' => 'nullable|in:student,owner,seller',
         ]);
 
         if ($validator->fails()) {
@@ -29,12 +29,14 @@ class AuthController extends Controller
             ], 422);
         }
 
+        $role = $request->input('role', 'student');
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'phone' => $request->phone,
-            'role' => 'student',
+            'role' => $role,
         ]);
 
         event(new Registered($user));
@@ -48,7 +50,7 @@ class AuthController extends Controller
                 'user' => $user->only(['id', 'name', 'email', 'role', 'phone']),
                 'token' => $token,
             ],
-        ], 201);
+        ], 201, [], JSON_UNESCAPED_SLASHES);
     }
 
     public function login(Request $request)
@@ -88,7 +90,7 @@ class AuthController extends Controller
             'success' => true,
             'message' => 'Login berhasil',
             'data' => [
-                'user' => $user->only(['id', 'name', 'email', 'role']),
+                'user' => $user->only(['id', 'name', 'email', 'role', 'phone']),
                 'token' => $token,
             ],
         ], 200, [], JSON_UNESCAPED_SLASHES);

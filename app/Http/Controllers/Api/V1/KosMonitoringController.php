@@ -3,10 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use App\Models\KosConditionUpdate;
-use App\Models\KosFacility;
 use App\Models\KosListing;
-use App\Models\KosRoom;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -18,9 +15,7 @@ class KosMonitoringController extends Controller
         $kos = KosListing::with(['rooms', 'facilities.lastUpdater', 'conditionUpdates.updater'])
             ->findOrFail($kosId);
 
-        if ($kos->owner_id !== auth()->id() && auth()->user()->role !== 'admin') {
-            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
-        }
+        $this->authorizeOwner($kos);
 
         return response()->json([
             'success' => true,
@@ -36,18 +31,24 @@ class KosMonitoringController extends Controller
         $validator = Validator::make($request->all(), [
             'room_name' => 'required|string|max:255',
             'tenant_name' => 'nullable|string|max:255',
-            'is_occupied' => 'sometimes',
+            'is_occupied' => 'nullable|boolean',
         ]);
 
         if ($validator->fails()) {
             return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
         }
 
+        $isOccupied = $request->has('is_occupied')
+            ? filter_var($request->input('is_occupied'), FILTER_VALIDATE_BOOLEAN)
+            : filled($request->tenant_name);
+
         $room = $kos->rooms()->create([
             'room_name' => $request->room_name,
-            'tenant_name' => $request->tenant_name,
-            'is_occupied' => $request->has('is_occupied') ?: filled($request->tenant_name),
+            'tenant_name' => $isOccupied ? $request->tenant_name : null,
+            'is_occupied' => $isOccupied,
         ]);
+
+        $this->syncKosAvailability($kos);
 
         return response()->json([
             'success' => true,
@@ -66,18 +67,24 @@ class KosMonitoringController extends Controller
         $validator = Validator::make($request->all(), [
             'room_name' => 'required|string|max:255',
             'tenant_name' => 'nullable|string|max:255',
-            'is_occupied' => 'sometimes',
+            'is_occupied' => 'nullable|boolean',
         ]);
 
         if ($validator->fails()) {
             return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
         }
 
+        $isOccupied = $request->has('is_occupied')
+            ? filter_var($request->input('is_occupied'), FILTER_VALIDATE_BOOLEAN)
+            : filled($request->tenant_name);
+
         $room->update([
             'room_name' => $request->room_name,
-            'tenant_name' => $request->tenant_name,
-            'is_occupied' => $request->has('is_occupied'),
+            'tenant_name' => $isOccupied ? $request->tenant_name : null,
+            'is_occupied' => $isOccupied,
         ]);
+
+        $this->syncKosAvailability($kos);
 
         return response()->json([
             'success' => true,
@@ -93,6 +100,8 @@ class KosMonitoringController extends Controller
 
         $room = $kos->rooms()->findOrFail($roomId);
         $room->delete();
+
+        $this->syncKosAvailability($kos);
 
         return response()->json([
             'success' => true,
@@ -150,9 +159,18 @@ class KosMonitoringController extends Controller
         ]);
     }
 
+    private function syncKosAvailability(KosListing $kos): void
+    {
+        $totalRooms = $kos->rooms()->count();
+        if ($totalRooms > 0) {
+            $hasVacantRoom = $kos->rooms()->where('is_occupied', false)->exists();
+            $kos->update(['is_available' => $hasVacantRoom]);
+        }
+    }
+
     private function authorizeOwner(KosListing $kos): void
     {
-        if ($kos->owner_id !== auth()->id() && auth()->user()->role !== 'admin') {
+        if ((int) $kos->owner_id !== (int) auth()->id() && auth()->user()?->role !== 'admin') {
             abort(403, 'Unauthorized');
         }
     }

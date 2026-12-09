@@ -18,7 +18,7 @@ class PaymentController extends Controller
     }
 
     /**
-     * Pilih metode pembayaran untuk booking atau thrust.
+     * Pilih metode pembayaran untuk booking atau thrift.
      */
     public function store(Request $request)
     {
@@ -32,7 +32,7 @@ class PaymentController extends Controller
             return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
         }
 
-        $payable = $this->findPayable($request->type, $request->user()->id, $request->id);
+        $payable = $this->findPayable($request->type, $request->user()->id, (int) $request->id);
         if (!$payable) {
             return response()->json(['success' => false, 'message' => 'Transaksi tidak ditemukan'], 404);
         }
@@ -105,7 +105,7 @@ class PaymentController extends Controller
      */
     public function show(Request $request, string $type, int $id)
     {
-        if (!in_array($type, ['booking', 'thrift'])) {
+        if (!in_array($type, ['booking', 'thrift'], true)) {
             return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid'], 422);
         }
 

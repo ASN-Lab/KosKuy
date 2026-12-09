@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Api\V1\KosController;
 use App\Http\Controllers\Api\V1\ThriftController;
 use App\Http\Controllers\Api\V1\CategoryController;
@@ -21,8 +23,18 @@ Route::prefix('v1')->group(function () {
     Route::get('/kos', [KosController::class, 'index']);
     Route::get('/kos/{id}', [KosController::class, 'show']);
     Route::get('/thrift', [ThriftController::class, 'index']);
-    Route::get('/thrift/{id}', [ThriftController::class, 'show']);
+    Route::get('/thrift/{id}', [ThriftProductController::class, 'show']);
+    Route::get('/thrift/{id}/reviews', [ThriftProductController::class, 'reviews']);
     Route::get('/categories', [CategoryController::class, 'index']);
+
+    // Endpoint gambar agar melewati CORS otomatis
+    Route::get('/storage/{path}', function (string $path) {
+        if (!Storage::disk('public')->exists($path)) {
+            abort(404);
+        }
+
+        return Response::file(Storage::disk('public')->path($path));
+    })->where('path', '.*');
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
@@ -30,18 +42,20 @@ Route::prefix('v1')->group(function () {
         Route::put('/me', [AuthController::class, 'updateProfile']);
         Route::get('/notifications', [NotificationController::class, 'index']);
         Route::post('/notifications/{id}/read', [NotificationController::class, 'markRead']);
-        
+
         Route::post('/kos', [KosResourceController::class, 'store']);
         Route::put('/kos/{id}', [KosResourceController::class, 'update']);
         Route::delete('/kos/{id}', [KosResourceController::class, 'destroy']);
-        
+
         Route::post('/thrift', [ThriftProductController::class, 'store']);
         Route::put('/thrift/{id}', [ThriftProductController::class, 'update']);
         Route::delete('/thrift/{id}', [ThriftProductController::class, 'destroy']);
-        
+
         Route::post('/thrift/{id}/purchase', [ThriftProductController::class, 'purchase']);
         Route::get('/my-purchases', [ThriftProductController::class, 'myPurchases']);
-        
+        Route::post('/thrift/{id}/cancel-purchase', [ThriftProductController::class, 'cancelPurchase']);
+        Route::post('/thrift/{id}/reviews', [ThriftProductController::class, 'storeReview']);
+
         Route::post('/bookings', [BookingController::class, 'store']);
         Route::get('/my-bookings', [BookingController::class, 'myBookings']);
         Route::post('/bookings/{id}/cancel', [BookingController::class, 'cancel']);

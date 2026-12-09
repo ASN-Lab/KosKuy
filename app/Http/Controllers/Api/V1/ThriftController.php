@@ -33,7 +33,6 @@ class ThriftController extends Controller
     public function show($id)
     {
         $product = ThriftProduct::with(['images', 'category', 'seller'])
-            ->where('is_sold', false)
             ->find($id);
 
         if (!$product) {
