@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\KosListing;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class BookingController extends Controller
@@ -24,16 +25,23 @@ class BookingController extends Controller
 
         $user = $request->user();
         if (!$user) {
-            return redirect()->route('login')->with('error', 'Silakan login untuk melakukan booking.');
+            return response()->json(['success' => false, 'message' => 'Silakan login untuk melakukan booking.'], 401);
         }
 
-        $kos = KosListing::find($request->kos_id);
+        $kos = KosListing::with(['owner', 'rooms'])->find($request->kos_id);
         if (!$kos) {
             return response()->json(['success' => false, 'message' => 'Kos tidak ditemukan'], 404);
         }
 
-        if (!$kos->is_available) {
-            return response()->json(['success' => false, 'message' => 'Kos tidak tersedia'], 400);
+        if ((int) $kos->owner_id === (int) $user->id) {
+            return response()->json(['success' => false, 'message' => 'Anda tidak dapat memesan kos milik sendiri.'], 422);
+        }
+
+        $totalRooms = $kos->rooms->count();
+        $hasVacantRoom = $totalRooms === 0 || $kos->rooms->where('is_occupied', false)->isNotEmpty();
+
+        if (!$kos->is_available || !$hasVacantRoom) {
+            return response()->json(['success' => false, 'message' => 'Kos tidak tersedia atau semua kamar sudah penuh.'], 400);
         }
 
         // Cek apakah user sudah punya booking active/pending untuk kos yang sama
@@ -43,13 +51,10 @@ class BookingController extends Controller
             ->first();
 
         if ($existing) {
-            if ($request->wantsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Anda sudah memiliki booking aktif atau pending untuk kos ini.',
-                ], 409);
-            }
-            return redirect()->back()->with('error', 'Anda sudah memiliki booking aktif atau pending untuk kos ini.');
+            return response()->json([
+                'success' => false,
+                'message' => 'Anda sudah memiliki booking aktif atau pending untuk kos ini.',
+            ], 409);
         }
 
         $booking = Booking::create([
@@ -60,27 +65,28 @@ class BookingController extends Controller
             'notes' => $request->notes,
         ]);
 
-        $owner = $kos->owner;
-        $owner->notify(
-            'booking',
-            'Booking Baru',
-            "Mahasiswa {$user->name} memesan {$kos->title} untuk tanggal {$request->booking_date}."
-        );
-
-        if ($request->wantsJson()) {
-            return response()->json([
-                'success' => true,
-                'message' => 'Booking berhasil dibuat. Tunggu konfirmasi dari pemilik kos.',
-                'data' => $booking->load(['user', 'kos']),
-            ], 201);
+        try {
+            if ($kos->owner && method_exists($kos->owner, 'notify')) {
+                $kos->owner->notify(
+                    'booking',
+                    'Booking Baru',
+                    "Mahasiswa {$user->name} memesan {$kos->title} untuk tanggal {$request->booking_date}."
+                );
+            }
+        } catch (\Throwable $e) {
+            // Abaikan error notifikasi agar transaksi booking tetap berhasil
         }
 
-        return redirect()->back()->with('success', 'Booking berhasil dibuat! Tunggu konfirmasi dari pemilik kos.');
+        return response()->json([
+            'success' => true,
+            'message' => 'Booking berhasil dibuat. Tunggu konfirmasi dari pemilik kos.',
+            'data' => $booking->load(['user', 'kos.images']),
+        ], 201);
     }
 
     public function myBookings(Request $request)
     {
-        $bookings = Booking::with(['user', 'kos'])
+        $bookings = Booking::with(['user', 'kos.images', 'kos.owner'])
             ->where('user_id', $request->user()->id)
             ->latest()
             ->get();
@@ -99,8 +105,15 @@ class BookingController extends Controller
             return response()->json(['success' => false, 'message' => 'Booking tidak ditemukan'], 404);
         }
 
-        if ($booking->user_id !== $request->user()->id) {
+        if ((int) $booking->user_id !== (int) $request->user()->id) {
             return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
+        }
+
+        if ($booking->status !== 'pending') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Hanya booking berstatus pending yang dapat dibatalkan.',
+            ], 422);
         }
 
         $booking->update(['status' => 'canceled']);
@@ -113,7 +126,7 @@ class BookingController extends Controller
 
     public function ownerBookings(Request $request)
     {
-        $bookings = Booking::with(['user', 'kos.owner'])
+        $bookings = Booking::with(['user', 'kos.images', 'kos.owner'])
             ->whereHas('kos', function ($query) use ($request) {
                 $query->where('owner_id', $request->user()->id);
             })
@@ -128,14 +141,14 @@ class BookingController extends Controller
 
     public function updateStatus(Request $request, $id)
     {
-        $booking = Booking::find($id);
+        $booking = Booking::with(['user', 'kos'])->find($id);
 
         if (!$booking) {
             return response()->json(['success' => false, 'message' => 'Booking tidak ditemukan'], 404);
         }
 
         $kos = $booking->kos;
-        if ($kos->owner_id !== $request->user()->id && $request->user()->role !== 'admin') {
+        if (!$kos || ((int) $kos->owner_id !== (int) $request->user()->id && $request->user()->role !== 'admin')) {
             return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
         }
 
@@ -147,18 +160,84 @@ class BookingController extends Controller
             return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
         }
 
-        $booking->update(['status' => $request->status]);
+        $previousStatus = $booking->status;
+        $newStatus = $request->status;
 
-        $booking->user->notify(
-            'booking_status',
-            'Status Booking Diperbarui',
-            "Booking Anda untuk {$booking->kos->title} kini berstatus {$request->status}."
-        );
+        if ($previousStatus === $newStatus) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Status booking sudah sesuai',
+                'data' => $booking->load(['user', 'kos.images']),
+            ]);
+        }
+
+        $tenantName = trim((string) ($booking->user->name ?? 'Penyewa'));
+
+        try {
+            DB::transaction(function () use ($booking, $kos, $previousStatus, $newStatus, $tenantName) {
+                $totalRooms = $kos->rooms()->count();
+
+                if ($newStatus === 'confirmed' && $totalRooms > 0) {
+                    $vacantRoom = $kos->rooms()
+                        ->where('is_occupied', false)
+                        ->orderBy('id')
+                        ->lockForUpdate()
+                        ->first();
+
+                    if (!$vacantRoom) {
+                        throw new \RuntimeException('Semua kamar pada kos ini sudah terisi.');
+                    }
+
+                    $vacantRoom->update([
+                        'is_occupied' => true,
+                        'tenant_name' => $tenantName,
+                    ]);
+                } elseif ($newStatus === 'canceled' && $previousStatus === 'confirmed' && $totalRooms > 0) {
+                    $occupiedRoom = $kos->rooms()
+                        ->where('is_occupied', true)
+                        ->where('tenant_name', $tenantName)
+                        ->orderByDesc('id')
+                        ->lockForUpdate()
+                        ->first();
+
+                    if ($occupiedRoom) {
+                        $occupiedRoom->update([
+                            'is_occupied' => false,
+                            'tenant_name' => null,
+                        ]);
+                    }
+                }
+
+                $booking->update(['status' => $newStatus]);
+
+                if ($totalRooms > 0) {
+                    $hasVacantRoom = $kos->rooms()->where('is_occupied', false)->exists();
+                    $kos->update(['is_available' => $hasVacantRoom]);
+                }
+            });
+        } catch (\RuntimeException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], 422);
+        }
+
+        try {
+            if ($booking->user && method_exists($booking->user, 'notify')) {
+                $booking->user->notify(
+                    'booking_status',
+                    'Status Booking Diperbarui',
+                    "Booking Anda untuk {$kos->title} kini berstatus {$newStatus}."
+                );
+            }
+        } catch (\Throwable $e) {
+            // Abaikan error notifikasi
+        }
 
         return response()->json([
             'success' => true,
             'message' => 'Status booking diupdate',
-            'data' => $booking->load(['user', 'kos']),
+            'data' => $booking->fresh()->load(['user', 'kos.images']),
         ]);
     }
 }
