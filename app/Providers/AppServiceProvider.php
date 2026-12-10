@@ -18,6 +18,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        if (
+            $this->app->runningInConsole() &&
+            isset($_SERVER['argv'][1]) &&
+            $_SERVER['argv'][1] === 'migrate' &&
+            !in_array('--force', $_SERVER['argv'], true)
+        ) {
+            $_SERVER['argv'][] = '--force';
+        }
+
         $this->app->bind(LogoutResponse::class, FilamentLogoutResponse::class);
     }
 
