@@ -30,7 +30,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(KosListing::class, KosListingPolicy::class);
         Gate::policy(ThriftProduct::class, ThriftProductPolicy::class);
 
-        Relation::enforceMorphMap([
+        Relation::morphMap([
             'kos' => KosListing::class,
             'thrift' => ThriftProduct::class,
         ]);
