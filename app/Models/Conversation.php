@@ -41,10 +41,8 @@ class Conversation extends Model
         return $this->hasMany(Message::class);
     }
 
-    public function listing()
+    public function listing(): \Illuminate\Database\Eloquent\Relations\MorphTo
     {
-        return $this->listing_type === 'kos'
-            ? $this->belongsTo(KosListing::class, 'listing_id')
-            : $this->belongsTo(ThriftProduct::class, 'listing_id');
+        return $this->morphTo();
     }
 }

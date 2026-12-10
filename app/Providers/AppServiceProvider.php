@@ -8,6 +8,7 @@ use App\Models\KosListing;
 use App\Models\ThriftProduct;
 use App\Policies\KosListingPolicy;
 use App\Policies\ThriftProductPolicy;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -28,5 +29,10 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(KosListing::class, KosListingPolicy::class);
         Gate::policy(ThriftProduct::class, ThriftProductPolicy::class);
+
+        Relation::enforceMorphMap([
+            'kos' => KosListing::class,
+            'thrift' => ThriftProduct::class,
+        ]);
     }
 }

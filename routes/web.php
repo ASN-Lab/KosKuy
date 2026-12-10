@@ -30,6 +30,12 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [WebAuthController::class, 'register'])->name('register.store');
 });
 
+// Fallback route for serving uploaded files (storage link may not exist on all deploys)
+// ponytail: publik, jangan ditaruh dalam grup auth agar gambar tampil untuk guest.
+Route::get('/storage/{path}', function (string $path) {
+    return Storage::disk('public')->response($path);
+})->where('path', '.*')->name('storage.fallback');
+
 // Authenticated Routes
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [WebAuthController::class, 'logout'])->name('logout');
@@ -79,11 +85,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/thrift/{id}/checkout', [CheckoutController::class, 'show'])->whereNumber('id')->name('thrift.checkout');
     Route::post('/thrift/{id}/checkout', [CheckoutController::class, 'store'])->whereNumber('id')->name('thrift.checkout.store');
     Route::post('/thrift/{id}/checkout/proof', [CheckoutController::class, 'storeProof'])->whereNumber('id')->name('thrift.checkout.proof');
-
-// Fallback route for serving uploaded files (storage link may not exist on all deploys)
-Route::get('/storage/{path}', function (string $path) {
-    return Storage::disk('public')->response($path);
-})->where('path', '.*')->name('storage.fallback');
 
     // Messages (Student & Owner share the same inbox; participant check inside)
     Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');
