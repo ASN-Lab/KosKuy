@@ -6,34 +6,16 @@ package: .
 env:
   APP_NAME: KosKuy
   APP_ENV: production
-  APP_DEBUG: "false"
+  APP_DEBUG: "true"
   APP_TIMEZONE: Asia/Jakarta
   APP_URL: https://koskuy.wasmer.app
-  APP_LOCALE: id
-  APP_FALLBACK_LOCALE: en
-  APP_FAKER_LOCALE: id_ID
-  BCRYPT_ROUNDS: "12"
   LOG_CHANNEL: stderr
-  LOG_LEVEL: error
+  LOG_LEVEL: debug
   DB_CONNECTION: mysql
-  SESSION_DRIVER: database
-  SESSION_LIFETIME: "120"
-  SESSION_ENCRYPT: "false"
-  SESSION_PATH: /
-  SESSION_SECURE_COOKIE: "true"
-  SESSION_SAME_SITE: lax
-  BROADCAST_CONNECTION: reverb
-  REVERB_PORT: "443"
-  REVERB_SCHEME: https
-  REVERB_SERVER_PORT: "8081"
-  CACHE_STORE: database
-  QUEUE_CONNECTION: database
+  SESSION_DRIVER: file
+  CACHE_STORE: file
+  QUEUE_CONNECTION: sync
   FILESYSTEM_DISK: public
-  VITE_APP_NAME: KosKuy
-
-scripts:
-  start: php -S 0.0.0.0:8080 -t public
-  after_deploy: php artisan migrate --force
 
 enableDatabase: true
 enable_email: true
