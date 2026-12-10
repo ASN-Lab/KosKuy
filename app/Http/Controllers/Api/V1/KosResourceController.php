@@ -27,6 +27,8 @@ class KosResourceController extends Controller
             'latitude' => 'nullable|numeric',
             'longitude' => 'nullable|numeric',
             'images.*' => 'image|mimes:jpeg,png,jpg|max:2048',
+            'facilities' => 'nullable|array',
+            'facilities.*' => 'string|max:50',
         ]);
 
         if ($validator->fails()) {
@@ -51,6 +53,16 @@ class KosResourceController extends Controller
                 KosImage::create([
                     'kos_id' => $kos->id,
                     'image_path' => $path,
+                ]);
+            }
+        }
+
+        if ($request->has('facilities')) {
+            foreach ($request->facilities as $fName) {
+                \App\Models\KosFacility::create([
+                    'kos_id' => $kos->id,
+                    'facility_name' => $fName,
+                    'last_updated_by' => $request->user()->id,
                 ]);
             }
         }
@@ -81,6 +93,8 @@ class KosResourceController extends Controller
             'gender_type' => 'required|in:putra,putri,campur',
             'address' => 'required|string',
             'is_available' => 'boolean',
+            'facilities' => 'nullable|array',
+            'facilities.*' => 'string|max:50',
         ]);
 
         if ($validator->fails()) {
@@ -97,6 +111,17 @@ class KosResourceController extends Controller
                 KosImage::create([
                     'kos_id' => $kos->id,
                     'image_path' => $path,
+                ]);
+            }
+        }
+
+        if ($request->has('facilities')) {
+            $kos->facilities()->delete();
+            foreach ($request->facilities as $fName) {
+                \App\Models\KosFacility::create([
+                    'kos_id' => $kos->id,
+                    'facility_name' => $fName,
+                    'last_updated_by' => $request->user()->id,
                 ]);
             }
         }
