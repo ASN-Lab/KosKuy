@@ -58,7 +58,11 @@ class ChatController extends Controller
 
         $conversation->update(['last_message_at' => now()]);
 
-        broadcast(new MessageSent($message))->toOthers();
+        try {
+            broadcast(new MessageSent($message))->toOthers();
+        } catch (\Throwable $e) {
+            // ponytail: realtime optional; message already saved.
+        }
 
         return $message;
     }

@@ -46,7 +46,7 @@ class KosMonitoringController extends Controller
         $room = $kos->rooms()->create([
             'room_name' => $request->room_name,
             'tenant_name' => $request->tenant_name,
-            'is_occupied' => $request->has('is_occupied') ?: filled($request->tenant_name),
+            'is_occupied' => $request->has('is_occupied') ? $request->boolean('is_occupied') : filled($request->tenant_name),
         ]);
 
         return response()->json([
@@ -76,7 +76,7 @@ class KosMonitoringController extends Controller
         $room->update([
             'room_name' => $request->room_name,
             'tenant_name' => $request->tenant_name,
-            'is_occupied' => $request->has('is_occupied'),
+            'is_occupied' => $request->boolean('is_occupied'),
         ]);
 
         return response()->json([

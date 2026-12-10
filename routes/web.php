@@ -31,9 +31,13 @@ Route::middleware('guest')->group(function () {
 });
 
 // Fallback route for serving uploaded files (storage link may not exist on all deploys)
-// ponytail: publik, jangan ditaruh dalam grup auth agar gambar tampil untuk guest.
+// ponytail: publik; tanpa ini gambar 404 saat symlink public/storage absen (Wasmer).
 Route::get('/storage/{path}', function (string $path) {
-    return Storage::disk('public')->response($path);
+    $disk = Storage::disk('public');
+    if (! $disk->exists($path)) {
+        abort(404);
+    }
+    return $disk->response($path);
 })->where('path', '.*')->name('storage.fallback');
 
 // Authenticated Routes

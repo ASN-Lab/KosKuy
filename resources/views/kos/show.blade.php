@@ -236,21 +236,31 @@
                     </div>
 
     <div class="bg-white p-8 rounded-xl shadow-md">
+        @php
+            $desc = (string) $kos->description;
+            $extraFacilities = [];
+            if (preg_match('/\n\nFasilitas:\s*(.*)$/s', $desc, $m)) {
+                $desc = trim((string) preg_replace('/\n\nFasilitas:\s*.*$/s', '', $desc));
+                $extraFacilities = array_values(array_filter(array_map('trim', explode(',', $m[1]))));
+            }
+            $facilityNames = $kos->facilities->pluck('facility_name')->all();
+            if (empty($facilityNames)) $facilityNames = $extraFacilities;
+        @endphp
         <h1 class="text-3xl font-bold mb-4">{{ $kos->title }}</h1>
         <p class="text-2xl text-indigo-600 font-bold mb-4">Rp {{ number_format($kos->price_per_month, 0, ',', '.') }} / bulan</p>
         <span class="inline-block bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm capitalize mb-6">{{ $kos->gender_type }}</span>
 
         <h3 class="font-semibold text-lg mb-2">Deskripsi</h3>
-        <p class="text-gray-600 mb-6">{{ $kos->description }}</p>
+        <p class="text-gray-600 mb-6 whitespace-pre-line">{{ $desc }}</p>
 
         <h3 class="font-semibold text-lg mb-2">Alamat</h3>
         <p class="text-gray-600 mb-6">{{ $kos->address }}</p>
 
-        @if($kos->facilities->isNotEmpty())
+        @if(!empty($facilityNames))
         <h3 class="font-semibold text-lg mb-2">Fasilitas</h3>
         <ul class="list-disc list-inside text-gray-600 mb-6">
-            @foreach($kos->facilities as $facility)
-            <li>{{ $facility->facility_name }}</li>
+            @foreach($facilityNames as $facility)
+            <li>{{ $facility }}</li>
             @endforeach
         </ul>
         @endif

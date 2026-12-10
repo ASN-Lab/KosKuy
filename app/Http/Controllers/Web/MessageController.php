@@ -68,7 +68,11 @@ class MessageController extends Controller
 
         $conversation->update(['last_message_at' => now()]);
 
-        broadcast(new MessageSent($message))->toOthers();
+        try {
+            broadcast(new MessageSent($message))->toOthers();
+        } catch (\Throwable $e) {
+            // ponytail: realtime optional; message already saved.
+        }
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json($message->load('sender'));

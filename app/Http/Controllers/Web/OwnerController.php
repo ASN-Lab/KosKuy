@@ -122,9 +122,9 @@ class OwnerController extends Controller
 
         $kos = auth()->user()->kosListings()->findOrFail($data['kos_id']);
 
-        DB::transaction(function () use ($kos, $data) {
+        DB::transaction(function () use ($kos, $data, $request) {
             $room = $kos->rooms()->create($data);
-            $room->update(['is_occupied' => filled($data['tenant_name'] ?? null)]);
+            $room->update(['is_occupied' => $request->has('is_occupied') ? $request->boolean('is_occupied') : filled($data['tenant_name'] ?? null)]);
         });
 
         return back()->with('success', 'Kamar berhasil ditambahkan.');
