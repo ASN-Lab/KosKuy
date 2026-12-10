@@ -19,6 +19,7 @@ class AuthController extends Controller
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
             'phone' => 'nullable|string|max:20',
+            'role' => 'required|in:student,owner,seller',
         ]);
 
         if ($validator->fails()) {
@@ -34,7 +35,7 @@ class AuthController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'phone' => $request->phone,
-            'role' => 'student',
+            'role' => $request->role,
         ]);
 
         event(new Registered($user));
