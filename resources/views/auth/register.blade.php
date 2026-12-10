@@ -16,7 +16,7 @@
         </p>
     </div>
 
-    <form method="POST" action="{{ route('register.store') }}" class="mt-8 space-y-5">
+    <form method="POST" action="{{ route('register.store') }}" class="mt-8 space-y-5" x-data="{ role: '{{ old('role', 'student') }}' }">
         @csrf
 
         <fieldset>
@@ -49,6 +49,7 @@
                             type="radio"
                             name="role"
                             value="{{ $value }}"
+                            x-model="role"
                             @checked(old('role', 'student') === $value)
                             class="peer sr-only"
                         >
@@ -129,6 +130,28 @@
                 <p class="mt-1.5 text-[13px] font-semibold text-rose-600">{{ $message }}</p>
             @enderror
             <p class="mt-1.5 text-xs text-ink-400">Nomor ini hanya dilihat pengguna yang tertarik dengan listingmu.</p>
+        </div>
+
+        <div x-show="role !== 'student'" x-cloak class="space-y-5 rounded-2xl border border-brand-100 bg-brand-50/40 p-4">
+            <p class="text-sm font-semibold text-ink-800">Info pembayaran (untuk menerima transfer)</p>
+            <div>
+                <label for="bank_name" class="field-label">Nama Bank / E-Wallet</label>
+                <input id="bank_name" type="text" name="bank_name" value="{{ old('bank_name') }}" placeholder="BCA / BRI / DANA / OVO"
+                    class="field @error('bank_name') !border-rose-400 @enderror">
+                @error('bank_name')<p class="mt-1.5 text-[13px] font-semibold text-rose-600">{{ $message }}</p>@enderror
+            </div>
+            <div>
+                <label for="bank_number" class="field-label">Nomor Rekening / Akun</label>
+                <input id="bank_number" type="text" name="bank_number" value="{{ old('bank_number') }}" placeholder="1234567890"
+                    class="field @error('bank_number') !border-rose-400 @enderror">
+                @error('bank_number')<p class="mt-1.5 text-[13px] font-semibold text-rose-600">{{ $message }}</p>@enderror
+            </div>
+            <div>
+                <label for="bank_holder" class="field-label">Atas Nama</label>
+                <input id="bank_holder" type="text" name="bank_holder" value="{{ old('bank_holder') }}" placeholder="Nama pemilik rekening"
+                    class="field @error('bank_holder') !border-rose-400 @enderror">
+                @error('bank_holder')<p class="mt-1.5 text-[13px] font-semibold text-rose-600">{{ $message }}</p>@enderror
+            </div>
         </div>
 
         <div x-data="{ show: false }">

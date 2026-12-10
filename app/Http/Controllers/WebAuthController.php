@@ -25,6 +25,9 @@ class WebAuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
             'phone' => 'required|string|max:20',
             'role' => 'required|in:student,owner,seller',
+            'bank_name' => 'required_if:role,owner,seller|nullable|string|max:100',
+            'bank_number' => 'required_if:role,owner,seller|nullable|string|max:50',
+            'bank_holder' => 'required_if:role,owner,seller|nullable|string|max:100',
             'terms' => 'required|accepted',
         ]);
 
@@ -34,6 +37,9 @@ class WebAuthController extends Controller
             'password' => bcrypt($data['password']),
             'phone' => $data['phone'],
             'role' => $data['role'],
+            'bank_name' => $data['bank_name'] ?? null,
+            'bank_number' => $data['bank_number'] ?? null,
+            'bank_holder' => $data['bank_holder'] ?? null,
         ]);
 
         Auth::login($user);
