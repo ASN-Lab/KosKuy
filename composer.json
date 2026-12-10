@@ -49,11 +49,10 @@
         "qa:links": "@php scripts/check-links.php",
         "qa:copy": "@php scripts/scan-copy.php",
         "qa:icons": "@php scripts/check-icons.php",
-        "qr": "npm.cmd run qr",
+        "qr": "npm run qr",
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi",
-            "@php artisan filament:upgrade"
+            "@php artisan package:discover --ansi"
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
