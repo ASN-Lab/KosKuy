@@ -17,6 +17,18 @@
                         this.messages.push(e.message);
                         this.scrollToBottom();
                     });
+            } else {
+                // ponytail: fallback polling bila websocket Reverb tidak tersedia di server.
+                this._poll = setInterval(async () => {
+                    const res = await fetch('{{ route('messages.show', $conversation) }}', {
+                        headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+                    });
+                    if (!res.ok) return;
+                    const msgs = await res.json();
+                    const known = new Set(this.messages.map(m => m.id));
+                    msgs.forEach(m => { if (!known.has(m.id)) this.messages.push(m); });
+                    if (msgs.length !== this.messages.length) this.scrollToBottom();
+                }, 3000);
             }
         },
         async sendMessage() {

@@ -28,6 +28,10 @@ class MessageController extends Controller
         $conversation->load(['messages.sender', 'student', 'owner', 'listing']);
         $otherUser = $request->user()->id === $conversation->student_id ? $conversation->owner : $conversation->student;
 
+        if ($request->wantsJson()) {
+            return $conversation->messages()->with('sender')->get();
+        }
+
         return view('student.conversation', compact('conversation', 'otherUser'));
     }
 
