@@ -6,7 +6,7 @@
 @section('content')
 
     @php
-        $gallery = $product->images->map(fn ($img) => asset('storage/' . $img->image_path))->values();
+        $gallery = $product->images->map(fn ($img) => url('/media/' . ltrim($img->image_path, '/')))->values();
         $wa = waLink($product->seller?->phone, 'Halo ' . ($product->seller?->name ?? 'penjual') . ', saya tertarik dengan "' . $product->title . '" di KosKuy. Apakah masih tersedia?');
         $shareUrl = url()->current();
     @endphp

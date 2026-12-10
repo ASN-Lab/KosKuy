@@ -7,7 +7,7 @@
 
     @php
         $image = listingImage($kos);
-        $gallery = $kos->images->map(fn ($img) => asset('storage/' . $img->image_path))->values();
+        $gallery = $kos->images->map(fn ($img) => url('/media/' . ltrim($img->image_path, '/')))->values();
         $wa = waLink($kos->owner?->phone, 'Halo ' . ($kos->owner?->name ?? 'pemilik') . ', saya tertarik dengan "' . $kos->title . '" di KosKuy. Apakah kamar masih tersedia?');
         $mapsEmbed = mapsEmbedUrl($kos->latitude, $kos->longitude);
         $mapsUrl = mapsLink($kos->latitude, $kos->longitude);

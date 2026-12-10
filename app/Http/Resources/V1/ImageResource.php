@@ -11,7 +11,7 @@ class ImageResource extends JsonResource
         return [
             'id' => $this->id,
             'image_path' => $this->image_path,
-            'url' => asset('storage/' . $this->image_path),
+            'url' => url('/media/' . ltrim($this->image_path, '/')),
         ];
     }
 }

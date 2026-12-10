@@ -31,14 +31,14 @@ Route::middleware('guest')->group(function () {
 });
 
 // Fallback route for serving uploaded files (storage link may not exist on all deploys)
-// ponytail: publik; tanpa ini gambar 404 saat symlink public/storage absen (Wasmer).
-Route::get('/storage/{path}', function (string $path) {
+// ponytail: /media karena /storage sering di-intercept web server; /storage tetap utk kompatibilitas.
+$servePublicFile = function (string $path) {
     $disk = Storage::disk('public');
-    if (! $disk->exists($path)) {
-        abort(404);
-    }
+    if (! $disk->exists($path)) abort(404);
     return $disk->response($path);
-})->where('path', '.*')->name('storage.fallback');
+};
+Route::get('/media/{path}', $servePublicFile)->where('path', '.*')->name('media.fallback');
+Route::get('/storage/{path}', $servePublicFile)->where('path', '.*')->name('storage.fallback');
 
 // Authenticated Routes
 Route::middleware('auth')->group(function () {
