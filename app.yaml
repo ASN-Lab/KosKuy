@@ -6,13 +6,13 @@ package: .
 env:
   APP_NAME: KosKuy
   APP_ENV: production
-  APP_DEBUG: "true"
+  APP_DEBUG: "false"
   APP_TIMEZONE: Asia/Jakarta
   APP_URL: https://koskuy.wasmer.app
   LOG_CHANNEL: stderr
-  LOG_LEVEL: debug
+  LOG_LEVEL: error
   DB_CONNECTION: mysql
-  SESSION_DRIVER: file
+  SESSION_DRIVER: cookie
   CACHE_STORE: file
   QUEUE_CONNECTION: sync
   FILESYSTEM_DISK: public
