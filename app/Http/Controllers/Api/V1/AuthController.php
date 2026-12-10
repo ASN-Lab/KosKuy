@@ -20,6 +20,9 @@ class AuthController extends Controller
             'password' => 'required|string|min:8',
             'phone' => 'nullable|string|max:20',
             'role' => 'required|in:student,owner,seller',
+            'bank_name' => 'required_if:role,owner,seller|string|max:100',
+            'bank_number' => 'required_if:role,owner,seller|string|max:50',
+            'bank_holder' => 'required_if:role,owner,seller|string|max:100',
         ]);
 
         if ($validator->fails()) {
@@ -36,6 +39,9 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'phone' => $request->phone,
             'role' => $request->role,
+            'bank_name' => $request->bank_name,
+            'bank_number' => $request->bank_number,
+            'bank_holder' => $request->bank_holder,
         ]);
 
         event(new Registered($user));
