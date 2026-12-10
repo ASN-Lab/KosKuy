@@ -1,6 +1,6 @@
 kind: wasmer.io/App.v0
-name: koskuy-app
-owner: asn-lab
+name: koskuy
+owner: musakings
 package: .
 
 env:
@@ -8,19 +8,14 @@ env:
   APP_ENV: production
   APP_DEBUG: "false"
   APP_TIMEZONE: Asia/Jakarta
-  APP_URL: https://www.koskuy.web.id
+  APP_URL: https://koskuy.wasmer.app
   APP_LOCALE: id
   APP_FALLBACK_LOCALE: en
   APP_FAKER_LOCALE: id_ID
   BCRYPT_ROUNDS: "12"
-  LOG_CHANNEL: stack
-  LOG_STACK: single
+  LOG_CHANNEL: stderr
   LOG_LEVEL: error
   DB_CONNECTION: mysql
-  DB_HOST: db_f4d6fe06.mysql.wasmerio.internal
-  DB_PORT: "3306"
-  DB_DATABASE: db_f4d6fe06
-  DB_USERNAME: root
   SESSION_DRIVER: database
   SESSION_LIFETIME: "120"
   SESSION_ENCRYPT: "false"
@@ -36,6 +31,9 @@ env:
   FILESYSTEM_DISK: public
   VITE_APP_NAME: KosKuy
 
+scripts:
+  start: php -S 0.0.0.0:8080 -t public
+  after_deploy: php artisan migrate --force
+
 enableDatabase: true
 enable_email: true
-app_id: da_K53IxtPUkVDB
