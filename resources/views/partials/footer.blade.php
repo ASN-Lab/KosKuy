@@ -160,12 +160,12 @@
                     </div>
                 @else
                     <p class="mt-4 text-sm leading-relaxed text-ink-400">
-                        Aplikasi mobile KosKuy sedang kami bangun. Untuk sekarang, semua listing bisa diakses lewat browser.
+                        Aplikasi mobile KosKuy sekarang sudah tersedia untuk diunduh secara manual.
                     </p>
-                    <span class="mt-4 inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-ink-400">
-                        <x-ui.icon name="device-phone-mobile" class="size-5" />
-                        Segera hadir
-                    </span>
+                    <a href="{{ url('/downloads/KosKuy-v1.0.1.apk') }}" class="mt-4 inline-flex items-center gap-2 rounded-2xl border border-brand-500/50 bg-brand-600/10 px-4 py-2.5 text-sm font-semibold text-brand-300 transition hover:bg-brand-600/20">
+                        <x-ui.icon name="arrow-down-tray" class="size-5" />
+                        Download APK (v1.0.1)
+                    </a>
                 @endif
             </div>
         </div>
