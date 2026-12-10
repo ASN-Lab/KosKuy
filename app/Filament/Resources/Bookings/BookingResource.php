@@ -51,4 +51,15 @@ class BookingResource extends Resource
             'edit' => EditBooking::route('/{record}/edit'),
         ];
     }
+
+    public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder
+    {
+        $query = parent::getEloquentQuery()->with(['user', 'kos']);
+
+        if (auth()->user()?->role === 'owner') {
+            $query->whereHas('kos', fn ($q) => $q->where('owner_id', auth()->id()));
+        }
+
+        return $query;
+    }
 }

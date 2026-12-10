@@ -56,7 +56,7 @@ class ThriftProductResource extends Resource
 
     public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder
     {
-        $query = parent::getEloquentQuery();
+        $query = parent::getEloquentQuery()->with(['seller', 'category']);
 
         if (auth()->user()?->role === 'owner') {
             $query->where('seller_id', auth()->id());
