@@ -8,7 +8,9 @@ use App\Models\KosListing;
 use App\Models\ThriftProduct;
 use App\Policies\KosListingPolicy;
 use App\Policies\ThriftProductPolicy;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -18,15 +20,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        if (
-            $this->app->runningInConsole() &&
-            isset($_SERVER['argv'][1]) &&
-            $_SERVER['argv'][1] === 'migrate' &&
-            !in_array('--force', $_SERVER['argv'], true)
-        ) {
-            $_SERVER['argv'][] = '--force';
-        }
-
         $this->app->bind(LogoutResponse::class, FilamentLogoutResponse::class);
     }
 
@@ -37,5 +30,15 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(KosListing::class, KosListingPolicy::class);
         Gate::policy(ThriftProduct::class, ThriftProductPolicy::class);
+
+        if (! $this->app->runningInConsole() && $this->app->environment('production')) {
+            try {
+                if (! Schema::hasTable('migrations')) {
+                    Artisan::call('migrate', ['--force' => true]);
+                }
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
     }
 }
