@@ -10,8 +10,8 @@
     <meta name="robots" content="noindex">
 
     <meta name="theme-color" content="#215342">
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{{ asset('images/app-icon-192.png') }}">
+    <link rel="icon" href="{{ asset('favicon.svg') }}?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ asset('images/app-icon-192.png') }}?v=2">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -18,15 +18,15 @@
     <meta property="og:title" content="@yield('title', 'KosKuy: Kos & Barang Bekas Mahasiswa')">
     <meta property="og:description" content="@yield('meta_description', 'Platform kos & barang bekas untuk mahasiswa. Mulai gratis, aman, dan langsung chat pemilik.')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/og-cover.png') }}">
+    <meta property="og:image" content="{{ asset('images/og-cover.png') }}?v=2">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('title', 'KosKuy: Kos & Barang Bekas Mahasiswa')">
     <meta name="twitter:description" content="@yield('meta_description', 'Platform kos & barang bekas untuk mahasiswa.')">
-    <meta name="twitter:image" content="{{ asset('images/og-cover.png') }}">
+    <meta name="twitter:image" content="{{ asset('images/og-cover.png') }}?v=2">
 
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    <link rel="alternate icon" href="{{ asset('favicon.png') }}" sizes="32x32">
-    <link rel="apple-touch-icon" href="{{ asset('images/app-icon-192.png') }}">
+    <link rel="icon" href="{{ asset('favicon.svg') }}?v=2" type="image/svg+xml">
+    <link rel="alternate icon" href="{{ asset('favicon.png') }}?v=2" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ asset('images/app-icon-192.png') }}?v=2">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
