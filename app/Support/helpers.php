@@ -214,6 +214,42 @@ if (! function_exists('initials')) {
     }
 }
 
+if (! function_exists('mediaUrl')) {
+    /**
+     * Serve an uploaded file via /media, falling back to a bundled demo photo
+     * when the referenced path is missing on ephemeral storage.
+     */
+    function mediaUrl(?string $path, ?string $fallbackType = null, int $seed = 0, int $angle = 1): ?string
+    {
+        $clean = ltrim((string) $path, '/');
+
+        if ($clean !== '' && \Illuminate\Support\Facades\Storage::disk('public')->exists($clean)) {
+            return url('/media/' . $clean);
+        }
+
+        if ($fallbackType === 'kos') {
+            $slot = (abs($seed) % 3) + 1;
+            $angleNum = max(1, min(3, $angle));
+            $fallback = "kos/kos-{$slot}-{$angleNum}.jpg";
+
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($fallback)) {
+                return url('/media/' . $fallback);
+            }
+        }
+
+        if ($fallbackType === 'thrift') {
+            $slot = (abs($seed) % 3) + 1;
+            $fallback = "thrift/thrift-{$slot}.jpg";
+
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($fallback)) {
+                return url('/media/' . $fallback);
+            }
+        }
+
+        return $clean !== '' ? url('/media/' . $clean) : null;
+    }
+}
+
 if (! function_exists('listingImage')) {
     /**
      * First image URL for a listing, or null when it has no photos.
@@ -224,7 +260,13 @@ if (! function_exists('listingImage')) {
     {
         $image = $listing->images->first();
 
-        return $image?->image_path ? asset('storage/' . $image->image_path) : null;
+        if (! $image?->image_path) {
+            return null;
+        }
+
+        $type = $listing instanceof \App\Models\KosListing ? 'kos' : 'thrift';
+
+        return mediaUrl($image->image_path, $type, (int) ($listing->id ?? 0));
     }
 }
 
