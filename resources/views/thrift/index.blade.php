@@ -1,52 +1,51 @@
 @extends('layouts.app')
 
-@section('title', 'Katalog Thrift Barang BekasMurah | KosKuy')
+@section('title', 'Katalog Thrift Barang Bekas Murah | KosKuy')
 @section('meta_description', 'Belanja barang bekas berkualitas: buku, elektronik, furnitur, pakaian, dan olahraga. Kategori rapi, kondisi jelas, harga jujur. Langsung chat penjualnya.')
 
 @section('content')
 
     {{-- ========================= PAGE HEADER ========================= --}}
-    <section class="relative overflow-hidden border-b border-ink-100 bg-ink-950">
-        <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute -top-24 right-10 size-96 rounded-full bg-accent-500/25 blur-3xl" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute -bottom-24 left-10 size-96 rounded-full bg-brand-500/25 blur-3xl" aria-hidden="true"></div>
+    <section class="relative overflow-hidden border-b border-ink-100 bg-ink-50/60">
+        <div class="dot-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -top-40 right-0 size-96 rounded-full bg-accent-100/60 blur-3xl" aria-hidden="true"></div>
 
         <div class="container-page relative py-12 sm:py-16">
-            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-ink-400">
-                <a href="{{ route('home') }}" class="font-semibold transition hover:text-white">Beranda</a>
-                <x-ui.icon name="chevron-right" class="size-3.5 text-ink-600" />
-                <span class="font-semibold text-white">Thrift</span>
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-ink-500">
+                <a href="{{ dashboardUrl() }}" class="font-semibold transition hover:text-accent-700">{{ auth()->check() ? 'Dashboard' : 'Beranda' }}</a>
+                <x-ui.icon name="chevron-right" class="size-3.5 text-ink-300" />
+                <span class="font-semibold text-ink-900">Thrift</span>
             </nav>
 
             <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <span class="badge border border-white/10 bg-white/10 text-accent-300">
+                    <span class="badge-accent">
                         <x-ui.icon name="globe-alt" class="size-3.5" />
-                        <span class="sr-only">Ramah lingkungan</span>
                         Belanja barang bekas
                     </span>
-                    <h1 class="mt-4 text-4xl leading-[1.08] font-extrabold text-white sm:text-5xl">
-                        Katalog <span class="text-accent-300">Thrift</span> Terlengkap
+                    <h1 class="heading-xl mt-4 text-ink-900">
+                        Katalog <span class="text-accent-600">Thrift</span> Mahasiswa
                     </h1>
-                    <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-400">
-                        <span class="font-semibold text-white">{{ $products->total() }} barang</span>
-                        dari mahasiswa dan jubel sekitar. Kondisi ditulis jujur, harga masuk akal,
-                        dan <span class="font-semibold text-accent-300">tanpa komisi</span>.
+                    <p class="lede mt-3 max-w-xl">
+                        <span class="font-semibold text-ink-700">{{ $products->total() }} barang</span>
+                        dari mahasiswa dan warga sekitar. Kondisi ditulis jujur, harga masuk akal,
+                        dan <span class="font-semibold text-accent-700">transaksi langsung</span>.
                     </p>
                 </div>
 
                 <form method="GET" action="{{ route('thrift.index') }}" class="w-full lg:max-w-md">
+                    <label for="thrift-search-top" class="sr-only">Cari barang thrift</label>
                     <div class="relative">
                         <x-ui.icon name="magnifying-glass" class="field-icon" />
                         <input
+                            id="thrift-search-top"
                             type="search"
                             name="search"
                             value="{{ request('search') }}"
                             placeholder="Cari buku, kipas, kursi, elektronik…"
-                            aria-label="Cari barang thrift"
-                            class="h-13 w-full rounded-2xl border border-white/10 bg-white/10 pr-28 pl-12 text-sm text-white placeholder:text-ink-500 focus:border-accent-400 focus:ring-4 focus:ring-accent-500/20 focus:outline-none"
+                            class="field h-13 rounded-2xl pr-24 pl-11"
                         >
-                        <button type="submit" class="absolute top-1.5 right-1.5 btn btn-md btn-accent">
+                        <button type="submit" class="btn btn-sm btn-accent absolute top-2 right-2">
                             Cari
                         </button>
                     </div>
@@ -58,7 +57,7 @@
                 <div class="mt-8 flex flex-wrap items-center gap-2">
                     <a
                         href="{{ route('thrift.index', array_filter(request()->except(['category_id', 'page']))) }}"
-                        class="badge {{ request('category_id') ? 'border border-white/10 bg-white/5 text-ink-300' : 'bg-white text-ink-900' }} transition hover:bg-white/90"
+                        class="badge {{ ! request('category_id') ? 'bg-accent-600 text-white' : 'bg-white text-ink-600 ring-1 ring-ink-200 transition hover:bg-accent-50 hover:text-accent-700' }}"
                     >
                         Semua
                     </a>
@@ -66,7 +65,7 @@
                         @php $isActive = (int) request('category_id') === $category->id; @endphp
                         <a
                             href="{{ route('thrift.index', array_filter(array_merge(request()->except(['category_id', 'page']), ['category_id' => $category->id]))) }}"
-                            class="badge {{ $isActive ? 'bg-white text-ink-900' : 'border border-white/10 bg-white/5 text-ink-300' }} transition hover:bg-white/90"
+                            class="badge {{ $isActive ? 'bg-accent-600 text-white' : 'bg-white text-ink-600 ring-1 ring-ink-200 transition hover:bg-accent-50 hover:text-accent-700' }}"
                         >
                             <x-ui.icon :name="categoryIcon($category)" class="size-3.5" />
                             {{ $category->name }}
@@ -94,11 +93,25 @@
                             <span class="flex items-center gap-2 text-sm font-bold">
                                 <x-ui.icon name="funnel" class="size-4 text-accent-600" />
                                 Filter
+                                @if ($activeFilterCount > 0)
+                                    <span class="badge bg-accent-600 px-2 text-white">{{ $activeFilterCount }}</span>
+                                @endif
                             </span>
-                            <x-ui.icon name="chevron-down" class="size-4 text-ink-400 transition-transform" ::class="open && 'rotate-180'" />
+                            <span class="transition-transform duration-200" :class="open ? 'rotate-180' : ''">
+                                <x-ui.icon name="chevron-down" class="size-4 text-ink-500" />
+                            </span>
                         </button>
 
-                        <div x-show="open || desktop" class="space-y-5 border-t border-ink-100 p-5 lg:border-t-0">
+                        <form
+                            method="GET"
+                            action="{{ route('thrift.index') }}"
+                            x-show="open || desktop"
+                            class="space-y-5 border-t border-ink-100 p-5 lg:border-t-0"
+                        >
+                            @if (request('sort'))
+                                <input type="hidden" name="sort" value="{{ request('sort') }}">
+                            @endif
+
                             <div>
                                 <label for="thrift-search" class="field-label">Kata kunci</label>
                                 <div class="relative">
@@ -137,7 +150,7 @@
                                                 class="size-4 border-ink-300 text-accent-600 focus:ring-2 focus:ring-accent-500/30"
                                             >
                                             <span class="min-w-0 flex-1 truncate font-medium text-ink-700">{{ $category->name }}</span>
-                                            <span class="text-xs font-semibold text-ink-400">{{ $categoryCounts[$category->id] ?? 0 }}</span>
+                                            <span class="text-xs font-semibold text-ink-500">{{ $categoryCounts[$category->id] ?? 0 }}</span>
                                         </label>
                                     @endforeach
                                 </div>
@@ -156,7 +169,7 @@
                                         aria-label="Harga minimum"
                                         class="field h-11 px-3 text-[13px]"
                                     >
-                                    <span class="text-ink-300">&ndash;</span>
+                                    <span class="text-xs font-medium text-ink-400">sampai</span>
                                     <input
                                         type="number"
                                         name="max_price"
@@ -187,25 +200,25 @@
                                     Terapkan
                                 </button>
                                 @if ($activeFilterCount > 0)
-                                    <a href="{{ route('thrift.index') }}" class="btn btn-md btn-outline" title="Reset filter">
+                                    <a href="{{ route('thrift.index') }}" class="btn btn-md btn-outline" title="Reset filter" aria-label="Reset filter">
                                         <x-ui.icon name="arrow-path" class="size-4" />
                                     </a>
                                 @endif
                             </div>
-                        </div>
+                        </form>
                     </div>
 
-                    {{-- Eco banner --}}
-                    <div class="hidden overflow-hidden rounded-4xl bg-linear-to-br from-accent-600 to-emerald-500 p-6 text-white lg:block">
-                        <span class="grid size-10 place-items-center rounded-2xl bg-white/15">
-                            <x-ui.icon name="sparkles" class="size-5" />
+                    {{-- Promo --}}
+                    <div class="hidden overflow-hidden rounded-2xl bg-accent-700 p-6 text-white lg:block">
+                        <span class="grid size-10 place-items-center rounded-xl bg-white/15 text-white">
+                            <x-ui.icon name="tag" class="size-5" />
                         </span>
-                        <h3 class="mt-4 text-base font-bold">Punya barang bekas?</h3>
-                        <p class="mt-1.5 text-[13px] leading-relaxed text-white/85">
-                            Jual dalam hitungan menit. Gratis daftar, tanpa biaya komisi.
+                        <h3 class="mt-4 text-base font-bold text-white">Punya barang bekas?</h3>
+                        <p class="mt-1.5 text-[13px] leading-relaxed text-accent-50">
+                            Jual dalam hitungan menit. Daftar dan pasang listing barangmu.
                         </p>
-                        <a href="{{ route('register') }}" class="btn btn-sm mt-4 w-full bg-white text-accent-700 hover:bg-white/90">
-                            Jual Sekarang
+                        <a href="{{ route('register') }}" class="btn btn-sm mt-4 w-full bg-white text-accent-800 hover:bg-accent-50">
+                            Jual sekarang
                         </a>
                     </div>
                 </aside>
@@ -214,10 +227,10 @@
                 <div>
                     <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <p class="text-sm text-ink-500">
-                            Menampilkan <span class="font-bold text-ink-900">{{ $products->firstItem() ?? 0 }}&ndash;{{ $products->lastItem() ?? 0 }}</span>
+                            Menampilkan <span class="font-bold text-ink-900">{{ $products->firstItem() ?? 0 }} sampai {{ $products->lastItem() ?? 0 }}</span>
                             dari <span class="font-bold text-ink-900">{{ $products->total() }}</span> barang
                             @if ($activeCategory)
-                                <span class="text-ink-400">di {{ $activeCategory->name }}</span>
+                                <span class="text-ink-500">di {{ $activeCategory->name }}</span>
                             @endif
                         </p>
 

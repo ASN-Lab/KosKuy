@@ -1,15 +1,15 @@
 {
     "name": "KosKuy — Cari Kos & Barang Bekas",
     "short_name": "KosKuy",
-    "description": "Cari kos sesuai budget dan belanja barang bekas berkualitas. Gratis untuk mahasiswa.",
+    "description": "Cari kos sesuai budget dan belanja barang bekas berkualitas. Layanan dasar gratis untuk mahasiswa.",
     "lang": "id-ID",
     "dir": "ltr",
     "start_url": "/",
     "scope": "/",
     "display": "standalone",
     "orientation": "portrait-primary",
-    "background_color": "#ffffff",
-    "theme_color": "#4f46e5",
+    "background_color": "#faf8f3",
+    "theme_color": "#215342",
     "categories": ["shopping", "lifestyle", "business"],
     "icons": [
         {

@@ -50,18 +50,30 @@ Platform marketplace kos & barang bekas (thrift) mahasiswa. Fitur utama: katalog
 
 ## Akses
 - **Web publik:** `/`
-- **Admin panel:** `/admin` (login `admin@koskuy.id` / `admin123`)
+- **Admin panel:** `/admin` (login `admin@koskuy.web.id` / `password123`)
 - **Dashboard Owner:** `/owner/dashboard`
 - **Dashboard Seller:** `/seller/dashboard`
 - **API base:** `/api/v1`
 
 ## Akun Demo (Seeder)
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | `admin@koskuy.id` | `admin123` |
-| Owner | `owner@koskuy.id` | `owner123` |
-| Seller | `seller@koskuy.id` | `seller123` |
-| Student | `mahasiswa@koskuy.id` | `mahasiswa123` |
+| Role | Email | Password | Isi demo |
+| --- | --- | --- | --- |
+| Admin | `admin@koskuy.web.id` | `password123` | Panel admin Filament |
+| Owner | `owner@koskuy.id` | `owner123` | Hendra Wijaya — 8 listing kos nyata di Kota Magelang, kamar, fasilitas, monitoring, dan booking masuk dari Rangga |
+| Seller | `seller@koskuy.id` | `seller123` | Nadia Puspitasari — mahasiswa yang pindah kos, 6 produk thrift (4 aktif, 2 terjual), pesan dengan pembeli |
+| Student | `mahasiswa@koskuy.id` | `mahasiswa123` | Rangga Pratama - booking aktif di Kost Primer DuKoTu (sudah 4 bulan tinggal), pembayaran, booking menunggu, chat, dan 2 pembelian thrift |
+
+Akun tambahan dari data arsip production:
+
+| Role | Email | Password | Isi demo |
+| --- | --- | --- | --- |
+| Owner | `asnii@koskuy.id` | `owner123` | asnii - Kost Putra WISMA 369, booking masuk dari Aldiyan, pembayaran transfer belum lunas |
+| Owner | `kkn@koskuy.id` | `owner123` | KKN - Kos Bogeng, booking masuk pending dari musa |
+| Seller | `kopi@koskuy.id` | `seller123` | Kopi - Enchanted Talisman (kategori Buku) |
+| Student | `musa@koskuy.id` | `mahasiswa123` | musa - booking pending Kos Bogeng |
+| Student | `asn.labs1210@gmail.com` | `student123` | Aldiyan Setyo Nugroho - booking confirmed Kost Putra WISMA 369, pembayaran unpaid |
+
+Data seeder (`php artisan db:seed`) bersifat idempoten dan mengisi riwayat lintas akun di atas: booking, pembayaran, kamar, monitoring fasilitas, percakapan, notifikasi, serta produk thrift. Nama dan alamat kos mengacu pada direktori publik di Kota Magelang; harga dan isi listing merupakan data demo untuk presentasi. Untuk mencoba tiap peran, keluar dari akun sebelumnya lalu masuk dengan akun role yang diinginkan.
 
 ## Struktur
 - `app/Filament/Resources`: Admin panel CRUD (termasuk Payment)

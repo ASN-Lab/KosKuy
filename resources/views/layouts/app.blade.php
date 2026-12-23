@@ -5,22 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', $title ?? 'KosKuy — Cari Kos & Barang Bekas Berkualitas untuk Mahasiswa')</title>
+    <title>@yield('title', $title ?? 'KosKuy: Cari Kos & Barang Bekas untuk Mahasiswa')</title>
 
-    <meta name="description" content="@yield('meta_description', 'KosKuy adalah platform marketplace kos dan barang bekas untuk mahasiswa. Cari kos sesuai budget, bandingkan fasilitas, lalu chat pemilik langsung lewat WhatsApp. 100% gratis.')">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="description" content="@yield('meta_description', 'KosKuy adalah platform marketplace kos dan barang bekas untuk mahasiswa. Cari kos sesuai budget, bandingkan fasilitas, lalu chat pemilik langsung lewat WhatsApp. Mulai gratis dan langsung terhubung.')">
+    <meta name="theme-color" content="#215342">
     <meta name="author" content="KosKuy">
 
     {{-- Social sharing --}}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="KosKuy">
     <meta property="og:locale" content="id_ID">
-    <meta property="og:title" content="@yield('title', 'KosKuy — Kos Impian, Thrift Pilihan')">
-    <meta property="og:description" content="@yield('meta_description', 'Platform kos & barang bekas untuk mahasiswa. Gratis, aman, dan langsung chat pemilik.')">
+    <meta property="og:title" content="@yield('title', 'KosKuy: Kos & Barang Bekas Mahasiswa')">
+    <meta property="og:description" content="@yield('meta_description', 'Platform kos & barang bekas untuk mahasiswa. Mulai gratis, aman, dan langsung chat pemilik.')">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="{{ asset('images/og-cover.png') }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('title', 'KosKuy — Kos Impian, Thrift Pilihan')">
+    <meta name="twitter:title" content="@yield('title', 'KosKuy: Kos & Barang Bekas Mahasiswa')">
     <meta name="twitter:description" content="@yield('meta_description', 'Platform kos & barang bekas untuk mahasiswa.')">
     <meta name="twitter:image" content="{{ asset('images/og-cover.png') }}">
 
@@ -52,7 +52,9 @@
         @yield('content')
     </main>
 
-    @include('partials.footer')
+    @guest
+        @include('partials.footer')
+    @endguest
 
     @push('scripts')
     <script>

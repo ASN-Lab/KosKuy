@@ -46,9 +46,15 @@ class ImageSeeder extends Seeder
         KosImage::query()->delete();
         ThriftImage::query()->delete();
 
-        foreach (KosListing::all() as $kos) {
+        foreach (KosListing::orderBy('id')->get()->values() as $index => $kos) {
+            // Listing yang punya foto sendiri memakai fotonya; sisanya memakai
+            // foto demo kos-1..3 secara bergiliran.
+            $source = File::exists("$storagePath/kos/kos-{$kos->id}-1.jpg")
+                ? $kos->id
+                : (($index % 3) + 1);
+
             foreach ($this->kosAngles as $n) {
-                $relative = "kos/kos-{$kos->id}-{$n}.jpg";
+                $relative = "kos/kos-{$source}-{$n}.jpg";
 
                 if (! File::exists("$storagePath/$relative")) {
                     $this->missing($relative);
@@ -63,8 +69,12 @@ class ImageSeeder extends Seeder
             }
         }
 
-        foreach (ThriftProduct::all() as $product) {
-            $relative = "thrift/thrift-{$product->id}.jpg";
+        foreach (ThriftProduct::orderBy('id')->get()->values() as $index => $product) {
+            $source = File::exists("$storagePath/thrift/thrift-{$product->id}.jpg")
+                ? $product->id
+                : (($index % 3) + 1);
+
+            $relative = "thrift/thrift-{$source}.jpg";
 
             if (! File::exists("$storagePath/$relative")) {
                 $this->missing($relative);

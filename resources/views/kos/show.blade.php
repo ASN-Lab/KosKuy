@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $kos->title . ' — ' . rupiah($kos->price_per_month) . '/bulan | KosKuy')
+@section('title', $kos->title . ', ' . rupiah($kos->price_per_month) . '/bulan | KosKuy')
 @section('meta_description', \Illuminate\Support\Str::limit(strip_tags((string) $kos->description), 155))
 
 @section('content')
@@ -16,7 +16,7 @@
     <section class="border-b border-ink-100 bg-ink-50/60">
         <div class="container-page py-6 sm:py-8">
             <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-ink-500">
-                <a href="{{ route('home') }}" class="font-semibold transition hover:text-brand-700">Beranda</a>
+                <a href="{{ dashboardUrl() }}" class="font-semibold transition hover:text-brand-700">{{ auth()->check() ? 'Dashboard' : 'Beranda' }}</a>
                 <x-ui.icon name="chevron-right" class="size-3.5 text-ink-300" />
                 <a href="{{ route('kos.index') }}" class="font-semibold transition hover:text-brand-700">Cari Kos</a>
                 <x-ui.icon name="chevron-right" class="size-3.5 text-ink-300" />
@@ -35,12 +35,14 @@
                     {{-- Gallery --}}
                     <div
                         x-data="gallery({{ max($gallery->count(), 1) }})"
-                        class="reveal"
                     >
                         @if ($gallery->isNotEmpty())
-                            <div class="relative overflow-hidden rounded-4xl border border-ink-100 bg-white shadow-soft">
+                            <div class="relative overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-soft">
                                 {{-- Main image --}}
                                 <div class="media aspect-16/10 sm:aspect-16/9">
+                                    <span class="absolute inset-0 grid place-items-center bg-brand-50 text-brand-300">
+                                        <x-ui.icon name="building-office-2" class="size-12" />
+                                    </span>
                                     <template x-for="(src, i) in {{ $gallery->toJson() }}" :key="src">
                                         <img
                                             x-show="index === i"
@@ -48,6 +50,7 @@
                                             :src="src"
                                             alt="{{ $kos->title }}"
                                             class="media-img absolute inset-0"
+                                            onerror="this.style.display='none'"
                                         >
                                     </template>
                                 </div>
@@ -100,18 +103,21 @@
                                             :class="index === {{ $i }} ? 'border-brand-500 ring-2 ring-brand-500/20' : 'border-transparent opacity-70 hover:opacity-100'"
                                             aria-label="Lihat foto {{ $i + 1 }}"
                                         >
-                                            <img src="{{ $src }}" alt="" class="h-full w-full object-cover" loading="lazy">
+                                            <span class="absolute inset-0 grid place-items-center bg-brand-50 text-brand-300">
+                                                <x-ui.icon name="building-office-2" class="size-5" />
+                                            </span>
+                                            <img src="{{ $src }}" alt="" class="relative h-full w-full object-cover" loading="lazy" onerror="this.style.display='none'">
                                         </button>
                                     @endforeach
                                 </div>
                             @endif
                         @else
-                            <div class="grid aspect-16/9 place-items-center rounded-4xl border border-ink-100 bg-brand-soft">
+                            <div class="grid aspect-16/9 place-items-center rounded-2xl border border-ink-200 bg-brand-50">
                                 <div class="text-center">
-                                    <span class="mx-auto grid size-16 place-items-center rounded-3xl bg-white/80 text-brand-400 shadow-soft">
+                                    <span class="mx-auto grid size-16 place-items-center rounded-2xl bg-white/80 text-brand-500 shadow-soft">
                                         <x-ui.icon name="building-office-2" class="size-8" />
                                     </span>
-                                    <p class="mt-4 text-sm font-semibold text-ink-500">Pemilik belum mengunggah foto</p>
+                                    <p class="mt-4 text-sm font-semibold text-ink-600">Pemilik belum mengunggah foto</p>
                                 </div>
                             </div>
                         @endif
@@ -121,7 +127,7 @@
                     <div class="mt-8 lg:hidden">
                         <h1 class="text-2xl leading-tight font-extrabold sm:text-3xl">{{ $kos->title }}</h1>
                         <p class="mt-2 flex items-start gap-1.5 text-sm text-ink-500">
-                            <x-ui.icon name="map-pin" class="mt-0.5 size-4 shrink-0 text-ink-400" />
+                            <x-ui.icon name="map-pin" class="mt-0.5 size-4 shrink-0 text-ink-500" />
                             {{ $kos->address }}
                         </p>
                     </div>
@@ -132,13 +138,13 @@
                             ['icon' => 'banknotes', 'label' => 'Harga / bulan', 'value' => rupiah($kos->price_per_month), 'tone' => 'text-brand-600 bg-brand-50'],
                             ['icon' => 'users', 'label' => 'Jenis kamar', 'value' => genderLabel($kos->gender_type), 'tone' => 'text-accent-600 bg-accent-50'],
                             ['icon' => 'check-badge', 'label' => 'Status', 'value' => $kos->is_available ? 'Tersedia' : 'Penuh', 'tone' => $kos->is_available ? 'text-accent-600 bg-accent-50' : 'text-rose-600 bg-rose-50'],
-                            ['icon' => 'photo', 'label' => 'Foto tersedia', 'value' => $kos->images->count() . ' foto', 'tone' => 'text-violet-600 bg-violet-50'],
+                            ['icon' => 'photo', 'label' => 'Foto tersedia', 'value' => $kos->images->count() . ' foto', 'tone' => 'text-sun-700 bg-sun-50'],
                         ] as $fact)
                             <div class="rounded-3xl border border-ink-100 bg-white p-4">
                                 <span class="grid size-9 place-items-center rounded-xl {{ $fact['tone'] }}">
                                     <x-ui.icon :name="$fact['icon']" class="size-4.5" />
                                 </span>
-                                <p class="mt-3 text-[11px] font-semibold tracking-wide text-ink-400 uppercase">{{ $fact['label'] }}</p>
+                                <p class="mt-3 text-[11px] font-semibold tracking-wide text-ink-500 uppercase">{{ $fact['label'] }}</p>
                                 <p class="mt-0.5 truncate text-sm font-bold text-ink-900">{{ $fact['value'] }}</p>
                             </div>
                         @endforeach
@@ -153,7 +159,7 @@
                                     <p>{{ $paragraph }}</p>
                                 @endforeach
                             @else
-                                <p class="text-ink-400">Pemilik belum menambahkan deskripsi untuk listing ini.</p>
+                                <p class="text-ink-500">Pemilik belum menambahkan deskripsi untuk listing ini.</p>
                             @endif
                         </div>
                     </div>
@@ -207,18 +213,18 @@
                                             <x-ui.icon name="map-pin" class="size-7" />
                                         </span>
                                         <p class="mt-4 text-sm font-semibold text-ink-600">Koordinat belum diisi</p>
-                                        <p class="mt-1 text-xs text-ink-400">Alamat lengkap: {{ $kos->address }}</p>
+                                        <p class="mt-1 text-xs text-ink-500">Alamat lengkap: {{ $kos->address }}</p>
                                     </div>
                                 </div>
                             @endif
 
                             <div class="flex flex-col gap-3 border-t border-ink-100 p-5 sm:flex-row sm:items-center sm:justify-between">
                                 <p class="flex items-start gap-2 text-sm text-ink-600">
-                                    <x-ui.icon name="map-pin" class="mt-0.5 size-4 shrink-0 text-ink-400" />
+                                    <x-ui.icon name="map-pin" class="mt-0.5 size-4 shrink-0 text-ink-500" />
                                     <span>
                                         {{ $kos->address }}
                                         @if ($kos->latitude)
-                                            <span class="mt-0.5 block text-xs text-ink-400">
+                                            <span class="mt-0.5 block text-xs text-ink-500">
                                                 {{ number_format((float) $kos->latitude, 5) }}, {{ number_format((float) $kos->longitude, 5) }}
                                             </span>
                                         @endif
@@ -235,78 +241,6 @@
                         </div>
                     </div>
 
-    <div class="bg-white p-8 rounded-xl shadow-md">
-        @php
-            $desc = (string) $kos->description;
-            $extraFacilities = [];
-            if (preg_match('/\n\nFasilitas:\s*(.*)$/s', $desc, $m)) {
-                $desc = trim((string) preg_replace('/\n\nFasilitas:\s*.*$/s', '', $desc));
-                $extraFacilities = array_values(array_filter(array_map('trim', explode(',', $m[1]))));
-            }
-            $facilityNames = $kos->facilities->pluck('facility_name')->all();
-            if (empty($facilityNames)) $facilityNames = $extraFacilities;
-        @endphp
-        <h1 class="text-3xl font-bold mb-4">{{ $kos->title }}</h1>
-        <p class="text-2xl text-indigo-600 font-bold mb-4">Rp {{ number_format($kos->price_per_month, 0, ',', '.') }} / bulan</p>
-        <span class="inline-block bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm capitalize mb-6">{{ $kos->gender_type }}</span>
-
-        <h3 class="font-semibold text-lg mb-2">Deskripsi</h3>
-        <p class="text-gray-600 mb-6 whitespace-pre-line">{{ $desc }}</p>
-
-        <h3 class="font-semibold text-lg mb-2">Alamat</h3>
-        <p class="text-gray-600 mb-6">{{ $kos->address }}</p>
-
-        @if(!empty($facilityNames))
-        <h3 class="font-semibold text-lg mb-2">Fasilitas</h3>
-        <ul class="list-disc list-inside text-gray-600 mb-6">
-            @foreach($facilityNames as $facility)
-            <li>{{ $facility }}</li>
-            @endforeach
-        </ul>
-        @endif
-
-        @if($kos->latitude && $kos->longitude)
-        <h3 class="font-semibold text-lg mb-2">Lokasi</h3>
-        <a href="https://www.google.com/maps?q={{ $kos->latitude }},{{ $kos->longitude }}" target="_blank" class="text-indigo-600 underline mb-6 inline-block">Lihat di Google Maps</a>
-        @endif
-
-        @auth
-            @if(auth()->id() !== $kos->owner_id)
-            <button type="button" onclick="startChat('kos', {{ $kos->id }}, {{ $kos->owner_id }})"
-               class="block w-full bg-indigo-600 text-white text-center py-3 rounded-lg font-semibold hover:bg-indigo-700 mt-4">
-                Chat Pemilik
-            </button>
-            @endif
-        @endauth
-
-        @if($kos->owner && $kos->owner->phone)
-        <a href="{{ waLink($kos->owner->phone, 'Halo, saya tertarik dengan kos ' . $kos->title) }}" target="_blank"
-           class="block w-full bg-green-500 text-white text-center py-3 rounded-lg font-semibold hover:bg-green-600 mt-4">
-            Hubungi Pemilik via WhatsApp
-        </a>
-        @endif
-
-        @auth
-            @if(auth()->user()->role === 'student')
-                @if($kos->is_available)
-                    <form method="POST" action="{{ route('web.bookings.store') }}">
-                        @csrf
-                        <input type="hidden" name="kos_id" value="{{ $kos->id }}">
-                        <input type="date" name="booking_date" class="field w-full mb-2" required min="{{ date('Y-m-d') }}">
-                        <textarea name="notes" placeholder="Catatan untuk pemilik (opsional)" class="field w-full mb-2"></textarea>
-                        <button type="submit" class="block w-full bg-indigo-600 text-white text-center py-3 rounded-lg font-semibold hover:bg-indigo-700">
-                            Booking Kos Ini
-                        </button>
-                    </form>
-                @else
-                    <p class="text-center text-gray-400 mt-4">Kos ini sedang tidak tersedia untuk booking.</p>
-                @endif
-            @endif
-        @else
-            <a href="{{ route('login') }}" class="block w-full bg-gray-600 text-white text-center py-3 rounded-lg font-semibold hover:bg-gray-700 mt-4">
-                Login untuk Booking
-            </a>
-        @endauth
                     {{-- Similar --}}
                     @if ($similarKos->isNotEmpty())
                         <div class="mt-14">
@@ -331,14 +265,14 @@
                     <div class="space-y-5 lg:sticky lg:top-24">
                         {{-- Booking card --}}
                         <div class="card overflow-hidden">
-                            <div class="bg-linear-to-br from-brand-600 to-violet-600 p-6 text-white">
+                            <div class="bg-brand-800 p-6 text-white">
                                 <p class="text-[11px] font-bold tracking-[0.14em] text-brand-100 uppercase">Sewa bulanan</p>
                                 <p class="mt-2 flex items-baseline gap-1.5">
                                     <span class="font-display text-4xl font-extrabold">{{ rupiah($kos->price_per_month) }}</span>
                                     <span class="text-sm font-semibold text-brand-100">/ bulan</span>
                                 </p>
                                 <p class="mt-2 text-xs text-brand-100">
-                                    Belum termasuk biaya listrik dan air.
+                                    Harga dari pemilik. Konfirmasi biaya tambahan sebelum menyepakati.
                                 </p>
                             </div>
 
@@ -353,11 +287,72 @@
                                         <x-ui.icon name="chat-bubble-oval-left" class="size-5" />
                                         Chat Pemilik via WhatsApp
                                     </a>
+                                @elseif (auth()->check() && auth()->id() !== $kos->owner_id)
+                                    <button
+                                        type="button"
+                                        onclick="startChat('kos', {{ $kos->id }}, {{ $kos->owner_id }})"
+                                        class="btn btn-lg btn-primary w-full"
+                                    >
+                                        <x-ui.icon name="chat-bubble-oval-left" class="size-5" />
+                                        Chat Pemilik
+                                    </button>
                                 @else
                                     <a href="{{ route('kos.index') }}" class="btn btn-lg btn-primary w-full">
                                         Cari kos lain
                                     </a>
                                 @endif
+
+                                @auth
+                                    @if (auth()->user()->role === 'student' && auth()->id() !== $kos->owner_id)
+                                        @if ($kos->is_available)
+                                            <form method="POST" action="{{ route('web.bookings.store') }}" class="space-y-3 rounded-2xl border border-ink-200 bg-paper p-4">
+                                                @csrf
+                                                <input type="hidden" name="kos_id" value="{{ $kos->id }}">
+
+                                                <p class="text-sm font-bold text-ink-900">Ajukan booking</p>
+
+                                                <div>
+                                                    <label for="booking_date" class="field-label">Tanggal mulai</label>
+                                                    <input
+                                                        id="booking_date"
+                                                        type="date"
+                                                        name="booking_date"
+                                                        value="{{ old('booking_date') }}"
+                                                        min="{{ date('Y-m-d') }}"
+                                                        required
+                                                        class="field"
+                                                    >
+                                                </div>
+
+                                                <div>
+                                                    <label for="booking_notes" class="field-label">Catatan (opsional)</label>
+                                                    <textarea
+                                                        id="booking_notes"
+                                                        name="notes"
+                                                        rows="2"
+                                                        placeholder="Contoh: ingin lihat kamar akhir pekan ini"
+                                                        class="field h-auto py-2.5"
+                                                    >{{ old('notes') }}</textarea>
+                                                </div>
+
+                                                <button type="submit" class="btn btn-md btn-primary w-full">
+                                                    <x-ui.icon name="calendar-days" class="size-4" />
+                                                    Booking kos ini
+                                                </button>
+                                            </form>
+                                        @else
+                                            <p class="rounded-2xl bg-ink-50 px-4 py-3 text-xs font-semibold text-ink-500">
+                                                Kos ini sedang tidak tersedia untuk booking.
+                                            </p>
+                                        @endif
+                                    @endif
+                                @else
+                                    <p class="text-center text-xs text-ink-500">
+                                        Ingin booking?
+                                        <a href="{{ route('login') }}" class="font-bold text-brand-700 underline">Masuk</a>
+                                        terlebih dahulu.
+                                    </p>
+                                @endauth
 
                                 <div class="grid grid-cols-2 gap-3">
                                     <button
@@ -375,8 +370,8 @@
                                     </button>
                                 </div>
 
-                                <p class="flex items-start gap-2 pt-1 text-xs leading-relaxed text-ink-400">
-                                    <x-ui.icon name="shield-check" class="mt-0.5 size-4 shrink-0 text-accent-500" />
+                                <p class="flex items-start gap-2 pt-1 text-xs leading-relaxed text-ink-500">
+                                    <x-ui.icon name="shield-check" class="mt-0.5 size-4 shrink-0 text-accent-600" />
                                     Transaksi dilakukan langsung antara kamu dan pemilik. KosKuy tidak memproses pembayaran.
                                 </p>
                             </div>
@@ -384,7 +379,7 @@
 
                         {{-- Owner --}}
                         <div class="card p-6">
-                            <h2 class="text-sm font-bold tracking-wide text-ink-400 uppercase">Pemilik kos</h2>
+                            <h2 class="text-sm font-bold tracking-wide text-ink-500 uppercase">Pemilik kos</h2>
 
                             @if ($kos->owner)
                                 <div class="mt-4 flex items-center gap-3.5">
@@ -393,23 +388,20 @@
                                     </span>
                                     <div class="min-w-0">
                                         <p class="truncate text-sm font-bold text-ink-900">{{ $kos->owner->name }}</p>
-                                        <p class="truncate text-xs text-ink-400">
-                                            Bergabung {{ $kos->owner->created_at?->translatedFormat('M Y') ?? '-' }}
+                                        <p class="truncate text-xs text-ink-500">
+                                            Bergabung {{ $kos->owner->created_at?->translatedFormat('M Y') ?? 'baru-baru ini' }}
                                         </p>
                                     </div>
                                 </div>
 
                                 <div class="mt-5 grid grid-cols-2 gap-2.5">
                                     <div class="rounded-2xl bg-ink-50 px-3.5 py-3">
-                                        <p class="text-[11px] font-semibold text-ink-400">Unit aktif</p>
+                                        <p class="text-[11px] font-semibold text-ink-500">Unit aktif</p>
                                         <p class="text-lg font-extrabold text-ink-900">{{ $kos->owner->kosListings()->where('is_available', true)->count() }}</p>
                                     </div>
                                     <div class="rounded-2xl bg-ink-50 px-3.5 py-3">
-                                        <p class="text-[11px] font-semibold text-ink-400">Rating</p>
-                                        <p class="flex items-center gap-1 text-lg font-extrabold text-ink-900">
-                                            4.9
-                                            <x-ui.icon name="star" class="size-4 text-sun-400" />
-                                        </p>
+                                        <p class="text-[11px] font-semibold text-ink-500">Total unit</p>
+                                        <p class="text-lg font-extrabold text-ink-900">{{ $kos->owner->kosListings()->count() }}</p>
                                     </div>
                                 </div>
                             @else
@@ -475,7 +467,7 @@
         <div class="flex items-center gap-3">
             <div class="min-w-0 flex-1">
                 <p class="truncate font-display text-lg font-extrabold text-brand-700">{{ rupiah($kos->price_per_month) }}</p>
-                <p class="truncate text-[11px] text-ink-400">per bulan</p>
+                <p class="truncate text-[11px] text-ink-500">per bulan</p>
             </div>
             @if ($wa)
                 <a href="{{ $wa }}" target="_blank" rel="noopener" class="btn btn-md btn-accent flex-1">

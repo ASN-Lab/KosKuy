@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Cari Kos Mahasiswa di ' . config('app.name') . ' — Gratis, Tanpa Perantara')
-@section('meta_description', 'Cari kos putra, kos putri, dan kos campur sesuai budget. Filter harga, lihat foto dan fasilitas, lalu chat pemilik langsung via WhatsApp. 100% gratis di KosKuy.')
+@section('title', 'Cari Kos Mahasiswa di ' . config('app.name'))
+@section('meta_description', 'Cari kos putra, kos putri, dan kos campur sesuai budget. Filter harga, lihat foto dan fasilitas, lalu chat pemilik langsung via WhatsApp. Mulai gratis di KosKuy.')
 
 @section('content')
 
@@ -12,7 +12,7 @@
 
         <div class="container-page relative py-12 sm:py-16">
             <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-ink-500">
-                <a href="{{ route('home') }}" class="font-semibold transition hover:text-brand-700">Beranda</a>
+                <a href="{{ dashboardUrl() }}" class="font-semibold transition hover:text-brand-700">{{ auth()->check() ? 'Dashboard' : 'Beranda' }}</a>
                 <x-ui.icon name="chevron-right" class="size-3.5 text-ink-300" />
                 <span class="font-semibold text-ink-900">Cari Kos</span>
             </nav>
@@ -20,11 +20,11 @@
             <div class="mt-5 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                     <h1 class="heading-xl text-ink-900">
-                        Cari <span class="gradient-text">Kos</span> Mahasiswa
+                        Cari Kos Mahasiswa
                     </h1>
                     <p class="lede mt-3 max-w-xl">
                         <span class="font-semibold text-ink-700">{{ $kosListings->total() }} listing</span>
-                        ditemukan. Filter sesuai budget dan jenis kamar, lalu chat pemilik tanpa perantara.
+                        ditemukan. Filter sesuai budget dan jenis kamar, lalu chat pemiliknya langsung.
                     </p>
                 </div>
 
@@ -63,7 +63,9 @@
                                     <span class="badge bg-brand-600 px-2 text-white">{{ $activeFilterCount }}</span>
                                 @endif
                             </span>
-                            <x-ui.icon name="chevron-down" class="size-4 text-ink-400 transition-transform" ::class="open && 'rotate-180'" />
+                            <span class="transition-transform duration-200" :class="open ? 'rotate-180' : ''">
+                                <x-ui.icon name="chevron-down" class="size-4 text-ink-500" />
+                            </span>
                         </button>
 
                         <form
@@ -105,7 +107,7 @@
                                                 class="size-4 border-ink-300 text-brand-600 focus:ring-2 focus:ring-brand-500/30"
                                             >
                                             <span class="font-medium text-ink-700">{{ $label }}</span>
-                                            <span class="ml-auto text-xs font-semibold text-ink-400">
+                                            <span class="ml-auto text-xs font-semibold text-ink-500">
                                                 {{ $genderCounts[$value ?: 'all'] ?? 0 }}
                                             </span>
                                         </label>
@@ -127,7 +129,7 @@
                                         aria-label="Harga minimum"
                                         class="field h-11 px-3 text-[13px]"
                                     >
-                                    <span class="text-ink-300">&ndash;</span>
+                                    <span class="text-xs font-medium text-ink-400">sampai</span>
                                     <input
                                         type="number"
                                         name="max_price"
@@ -142,9 +144,9 @@
 
                                 <div class="mt-3 flex flex-wrap gap-1.5">
                                     @foreach ([
-                                        ['label' => '< 750rb', 'max' => 750000],
-                                        ['label' => '750rb - 1jt', 'min' => 750000, 'max' => 1000000],
-                                        ['label' => '> 1jt', 'min' => 1000000],
+                                        ['label' => 'Di bawah 750rb', 'max' => 750000],
+                                        ['label' => '750rb sampai 1jt', 'min' => 750000, 'max' => 1000000],
+                                        ['label' => 'Di atas 1jt', 'min' => 1000000],
                                     ] as $chip)
                                         @php
                                             $params = array_filter([
@@ -177,7 +179,7 @@
                                             </span>
                                         </label>
                                     @empty
-                                        <p class="text-xs text-ink-400">Belum ada data fasilitas.</p>
+                                        <p class="text-xs text-ink-500">Belum ada data fasilitas.</p>
                                     @endforelse
                                 </div>
                             </fieldset>
@@ -196,19 +198,34 @@
                         </form>
                     </div>
 
-                    {{-- Sidebar promo --}}
-                    <div class="mt-4 hidden overflow-hidden rounded-4xl bg-ink-gradient p-6 text-white lg:block">
-                        <span class="grid size-10 place-items-center rounded-2xl bg-white/10 text-brand-200">
-                            <x-ui.icon name="megaphone" class="size-5" />
-                        </span>
-                        <h3 class="mt-4 text-base font-bold">Pemiliknya di area kamu?</h3>
-                        <p class="mt-1.5 text-[13px] leading-relaxed text-ink-400">
-                            Pasang listing kos kamu secara gratis dan jangkau mahasiswa yang sedang cari.
-                        </p>
-                        <a href="{{ route('register') }}" class="btn btn-sm btn-white mt-4 w-full">
-                            Pasang Gratis
-                        </a>
-                    </div>
+                    {{-- Sidebar promo: khusus guest dan pemilik kos --}}
+                    @if (! auth()->check())
+                        <div class="mt-4 hidden overflow-hidden rounded-4xl bg-ink-gradient p-6 text-white lg:block">
+                            <span class="grid size-10 place-items-center rounded-2xl bg-white/10 text-brand-200">
+                                <x-ui.icon name="megaphone" class="size-5" />
+                            </span>
+                            <h3 class="mt-4 text-base font-bold">Pemiliknya di area kamu?</h3>
+                            <p class="mt-1.5 text-[13px] leading-relaxed text-ink-500">
+                                Pasang listing kos kamu dan jangkau mahasiswa yang sedang mencari.
+                            </p>
+                            <a href="{{ route('register') }}" class="btn btn-sm btn-white mt-4 w-full">
+                                Pasang listing
+                            </a>
+                        </div>
+                    @elseif (auth()->user()->role === 'owner')
+                        <div class="mt-4 hidden overflow-hidden rounded-4xl bg-ink-gradient p-6 text-white lg:block">
+                            <span class="grid size-10 place-items-center rounded-2xl bg-white/10 text-brand-200">
+                                <x-ui.icon name="building-office-2" class="size-5" />
+                            </span>
+                            <h3 class="mt-4 text-base font-bold">Kelola kos kamu</h3>
+                            <p class="mt-1.5 text-[13px] leading-relaxed text-ink-500">
+                                Tambah listing kos baru, atur kamar, dan pantau kondisi fasilitas dari dashboard pemilik.
+                            </p>
+                            <a href="{{ route('owner.kos.create') }}" class="btn btn-sm btn-white mt-4 w-full">
+                                Tambah kos
+                            </a>
+                        </div>
+                    @endif
                 </aside>
 
                 {{-- ---------- Results ---------- --}}
@@ -216,10 +233,10 @@
                     {{-- Result bar --}}
                     <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <p class="text-sm text-ink-500">
-                            Menampilkan <span class="font-bold text-ink-900">{{ $kosListings->firstItem() ?? 0 }}&ndash;{{ $kosListings->lastItem() ?? 0 }}</span>
+                            Menampilkan <span class="font-bold text-ink-900">{{ $kosListings->firstItem() ?? 0 }} sampai {{ $kosListings->lastItem() ?? 0 }}</span>
                             dari <span class="font-bold text-ink-900">{{ $kosListings->total() }}</span> kos
                             @if (request('search'))
-                                <span class="text-ink-400">untuk &ldquo;{{ request('search') }}&rdquo;</span>
+                                <span class="text-ink-500">untuk &ldquo;{{ request('search') }}&rdquo;</span>
                             @endif
                         </p>
 

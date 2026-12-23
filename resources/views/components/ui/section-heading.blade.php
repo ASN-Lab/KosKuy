@@ -10,8 +10,8 @@
     Section heading used across the landing page.
 
     `$title` and `$description` are echoed unescaped so marketing copy can carry
-    inline <span class="gradient-text"> highlights. Only ever pass developer
-    authored strings here — never user input.
+    inline highlights. Only ever pass developer authored strings here - never
+    user input.
 --}}
 
 @php
@@ -20,17 +20,16 @@
         : 'max-w-2xl items-start text-left';
 @endphp
 
-<div class="reveal flex flex-col {{ $alignClass }}">
+<div class="flex flex-col {{ $alignClass }}">
     @if ($eyebrow)
-        <span class="eyebrow mb-4">
-            <span class="size-1.5 rounded-full bg-brand-500"></span>
+        <span class="eyebrow mb-2.5">
             {{ $eyebrow }}
         </span>
     @endif
 
-    <{{ $level }} class="heading-lg">{!! $title !!}</{{ $level }}>
+    <{{ $level }} class="heading-lg text-ink-900">{!! $title !!}</{{ $level }}>
 
     @if ($description)
-        <p class="lede mt-4">{!! $description !!}</p>
+        <p class="lede mt-4 max-w-xl">{!! $description !!}</p>
     @endif
 </div>

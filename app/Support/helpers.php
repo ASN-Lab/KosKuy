@@ -173,6 +173,27 @@ if (! function_exists('waLink')) {
     }
 }
 
+if (! function_exists('dashboardUrl')) {
+    /**
+     * Role-aware dashboard URL for the signed-in user.
+     */
+    function dashboardUrl(): string
+    {
+        $user = auth()->user();
+
+        if (! $user) {
+            return route('home');
+        }
+
+        return match ($user->role) {
+            'admin' => url('/admin'),
+            'owner' => route('owner.dashboard'),
+            'seller' => route('seller.dashboard'),
+            default => route('dashboard'),
+        };
+    }
+}
+
 if (! function_exists('initials')) {
     /**
      * Two-letter avatar fallback from a person's name.

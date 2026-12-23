@@ -1,10 +1,11 @@
 @import 'tailwindcss';
 
 /* ==========================================================================
-   KosKuy Design System — Tailwind CSS v4 (CSS-first configuration)
+   KosKuy Design System - Tailwind CSS v4 (CSS-first configuration)
    --------------------------------------------------------------------------
    All raw materials are local: no CDN required at runtime.
    Fonts: Plus Jakarta Sans (designed for Jakarta city branding).
+   Palette: forest green (trust / kos) + terracotta (thrift) + warm paper.
    ========================================================================== */
 
 @theme {
@@ -12,69 +13,72 @@
         'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
-    /* ---- Brand: Indigo → Violet (trust + modern startup) ---- */
-    --color-brand-50: #eef2ff;
-    --color-brand-100: #e0e7ff;
-    --color-brand-200: #c7d2fe;
-    --color-brand-300: #a5b4fc;
-    --color-brand-400: #818cf8;
-    --color-brand-500: #6366f1;
-    --color-brand-600: #4f46e5;
-    --color-brand-700: #4338ca;
-    --color-brand-800: #3730a3;
-    --color-brand-900: #312e81;
-    --color-brand-950: #1e1b4b;
+    /* ---- Brand: Deep pine green (calm, trustworthy, local) ---- */
+    --color-brand-50: #f1f6f3;
+    --color-brand-100: #e1ede7;
+    --color-brand-200: #c4dcd1;
+    --color-brand-300: #9cc3b2;
+    --color-brand-400: #6ba28d;
+    --color-brand-500: #468370;
+    --color-brand-600: #2a6752;
+    --color-brand-700: #215342;
+    --color-brand-800: #1c4437;
+    --color-brand-900: #17382e;
+    --color-brand-950: #0c201a;
 
-    /* ---- Accent: Emerald (fresh / eco / thrift) ---- */
-    --color-accent-50: #ecfdf5;
-    --color-accent-100: #d1fae5;
-    --color-accent-200: #a7f3d0;
-    --color-accent-300: #6ee7b7;
-    --color-accent-400: #34d399;
-    --color-accent-500: #10b981;
-    --color-accent-600: #059669;
-    --color-accent-700: #047857;
-    --color-accent-800: #065f46;
-    --color-accent-900: #064e3b;
+    /* ---- Accent: Terracotta (thrift / warm highlight) ---- */
+    --color-accent-50: #fdf5f0;
+    --color-accent-100: #fae6da;
+    --color-accent-200: #f4c9b3;
+    --color-accent-300: #eaa78a;
+    --color-accent-400: #dd7d5c;
+    --color-accent-500: #cf6040;
+    --color-accent-600: #b34a2f;
+    --color-accent-700: #953b27;
+    --color-accent-800: #7b3122;
+    --color-accent-900: #652a1e;
 
-    /* ---- Highlight: Amber (promo / thrift deals) ---- */
-    --color-sun-50: #fffbeb;
-    --color-sun-100: #fef3c7;
-    --color-sun-200: #fde68a;
-    --color-sun-300: #fcd34d;
-    --color-sun-400: #fbbf24;
-    --color-sun-500: #f59e0b;
-    --color-sun-600: #d97706;
-    --color-sun-700: #b45309;
+    /* ---- Highlight: Warm gold (deals / small accents) ---- */
+    --color-sun-50: #fffaeb;
+    --color-sun-100: #fef0c7;
+    --color-sun-200: #fedf89;
+    --color-sun-300: #fec84b;
+    --color-sun-400: #fdb022;
+    --color-sun-500: #f79009;
+    --color-sun-600: #dc6803;
+    --color-sun-700: #b54708;
 
-    /* ---- Ink: custom slate-ish neutrals for a warmer feel ---- */
-    --color-ink-50: #f7f8fa;
-    --color-ink-100: #eef0f4;
-    --color-ink-200: #e0e3ea;
-    --color-ink-300: #c8cdd9;
-    --color-ink-400: #9aa2b5;
-    --color-ink-500: #6f7891;
-    --color-ink-600: #515a72;
-    --color-ink-700: #3b4358;
-    --color-ink-800: #262d3f;
-    --color-ink-900: #171c2b;
-    --color-ink-950: #0c1019;
+    /* ---- Ink: warm neutral text and borders ---- */
+    --color-ink-50: #f8f8f6;
+    --color-ink-100: #f0f0ec;
+    --color-ink-200: #e4e4dd;
+    --color-ink-300: #c9c9bf;
+    --color-ink-400: #9a9a90;
+    --color-ink-500: #6f7067;
+    --color-ink-600: #55564f;
+    --color-ink-700: #3f403b;
+    --color-ink-800: #292a27;
+    --color-ink-900: #1a1b18;
+    --color-ink-950: #0e0f0d;
 
-    /* ---- Gradients (used via bg-linear-* / bg-brand-gradient) ---- */
-    --gradient-brand: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #a855f7 100%);
-    --gradient-brand-soft: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #ecfdf5 100%);
-    --gradient-ink: linear-gradient(140deg, #171c2b 0%, #312e81 100%);
-    --gradient-sun: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+    /* ---- Paper surface ---- */
+    --color-paper: #faf8f3;
+
+    /* ---- Gradients (kept subtle for legacy utilities) ---- */
+    --gradient-brand: linear-gradient(135deg, #2a6752 0%, #3d7d68 55%, #1f4d3e 100%);
+    --gradient-brand-soft: linear-gradient(135deg, #f1f6f3 0%, #faf8f3 55%, #fdf5f0 100%);
+    --gradient-ink: linear-gradient(140deg, #1a1b18 0%, #17382e 100%);
+    --gradient-sun: linear-gradient(135deg, #f79009 0%, #dc6803 100%);
 
     /* ---- Shadows ---- */
-    --shadow-soft: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -8px rgb(16 24 40 / 0.10);
-    --shadow-card: 0 1px 3px rgb(16 24 40 / 0.06), 0 12px 32px -12px rgb(16 24 40 / 0.16);
-    --shadow-lift: 0 2px 6px rgb(16 24 40 / 0.06), 0 24px 56px -20px rgb(79 70 229 / 0.30);
-    --shadow-glow: 0 0 0 1px rgb(99 102 241 / 0.16), 0 18px 46px -14px rgb(99 102 241 / 0.42);
+    --shadow-soft: 0 1px 2px rgb(18 36 30 / 0.04), 0 8px 24px -16px rgb(18 36 30 / 0.14);
+    --shadow-card: 0 1px 2px rgb(18 36 30 / 0.04), 0 16px 36px -24px rgb(18 36 30 / 0.20);
+    --shadow-lift: 0 2px 4px rgb(18 36 30 / 0.05), 0 22px 48px -28px rgb(42 103 82 / 0.28);
+    --shadow-glow: 0 0 0 1px rgb(42 103 82 / 0.14), 0 14px 34px -18px rgb(42 103 82 / 0.30);
 
     /* ---- Radii ---- */
-    --radius-4xl: 2rem;
-    --radius-5xl: 2.75rem;
+    --radius-4xl: 1.5rem;
+    --radius-5xl: 2rem;
 
     /* ---- Animations ---- */
     --animate-float: float 7s ease-in-out infinite;
@@ -119,9 +123,9 @@
 }
 
 @keyframes ring {
-    0% { box-shadow: 0 0 0 0 rgb(16 185 129 / 0.45); }
-    70% { box-shadow: 0 0 0 14px rgb(16 185 129 / 0); }
-    100% { box-shadow: 0 0 0 0 rgb(16 185 129 / 0); }
+    0% { box-shadow: 0 0 0 0 rgb(42 103 82 / 0.38); }
+    70% { box-shadow: 0 0 0 14px rgb(42 103 82 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(42 103 82 / 0); }
 }
 
 /* ==========================================================================
@@ -134,7 +138,7 @@
     }
 
     body {
-        @apply bg-white text-ink-700 antialiased;
+        @apply bg-paper text-ink-700 antialiased;
         font-feature-settings: 'ss01' on, 'cv11' on;
     }
 
@@ -146,10 +150,9 @@
     p { text-wrap: pretty; }
 
     ::selection {
-        @apply bg-brand-200 text-brand-900;
+        @apply bg-brand-100 text-brand-900;
     }
 
-    /* Consistent, branded form controls */
     input, select, textarea {
         @apply text-ink-800 placeholder:text-ink-400;
     }
@@ -164,23 +167,32 @@
         border: 3px solid var(--color-ink-100);
     }
     ::-webkit-scrollbar-thumb:hover { @apply bg-ink-400; }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
 }
 
 /* ==========================================================================
    Components
    ========================================================================== */
 @layer components {
-    /* ---- Fluid Typography Utilities ---- */
+    /* ---- Fluid typography utilities ---- */
     .text-fluid-h1 {
-        font-size: clamp(2rem, 5.5vw + 0.5rem, 4.25rem);
-        line-height: 1.1;
+        font-size: clamp(2.25rem, 4.8vw + 0.4rem, 3.9rem);
+        line-height: 1.08;
     }
     .text-fluid-h2 {
-        font-size: clamp(1.75rem, 4vw + 0.5rem, 3rem);
-        line-height: 1.2;
+        font-size: clamp(1.75rem, 3.5vw + 0.5rem, 2.75rem);
+        line-height: 1.18;
     }
     .text-fluid-p {
-        font-size: clamp(0.95rem, 0.5vw + 0.8rem, 1.125rem);
+        font-size: clamp(0.95rem, 0.5vw + 0.8rem, 1.1rem);
     }
 
     .container-page {
@@ -193,8 +205,8 @@
 
     /* ---------- Buttons ---------- */
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold
-               transition-all duration-200 select-none whitespace-nowrap
+        @apply inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold
+               transition-colors duration-200 select-none whitespace-nowrap
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600
                disabled:pointer-events-none disabled:opacity-50;
     }
@@ -204,19 +216,12 @@
     .btn-sm { @apply h-9 px-4 text-[13px]; }
 
     .btn-primary {
-        @apply bg-brand-600 text-white shadow-[0_10px_24px_-10px_rgb(79_70_229/0.7)]
-               hover:bg-brand-700 hover:shadow-[0_14px_30px_-10px_rgb(79_70_229/0.8)]
-               active:translate-y-px;
+        @apply bg-brand-700 text-white hover:bg-brand-800 active:translate-y-px;
     }
 
     .btn-gradient {
-        @apply text-white shadow-[0_14px_34px_-12px_rgb(99_102_241/0.85)]
-               hover:shadow-[0_18px_44px_-12px_rgb(99_102_241/0.95)] active:translate-y-px;
-        background-image: var(--gradient-brand);
-        background-size: 160% 160%;
-        transition: background-position 0.5s ease, box-shadow 0.25s ease, transform 0.15s ease;
+        @apply bg-brand-700 text-white hover:bg-brand-800 active:translate-y-px;
     }
-    .btn-gradient:hover { background-position: 100% 50%; }
 
     .btn-dark { @apply bg-ink-900 text-white hover:bg-ink-800 active:translate-y-px; }
 
@@ -225,34 +230,36 @@
     }
 
     .btn-outline {
-        @apply border border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700;
+        @apply border border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800;
     }
 
     .btn-ghost { @apply text-ink-600 hover:bg-ink-100 hover:text-ink-900; }
 
+    .btn-danger { @apply text-rose-700 hover:bg-rose-50; }
+
     .btn-white {
-        @apply bg-white text-brand-700 shadow-card hover:bg-brand-50;
+        @apply bg-white text-brand-800 shadow-soft hover:bg-brand-50;
     }
 
     /* ---------- Surfaces ---------- */
     .card {
-        @apply rounded-3xl border border-ink-100 bg-white shadow-soft;
+        @apply rounded-2xl border border-ink-200/80 bg-white shadow-soft;
     }
 
     .card-hover {
-        @apply transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift;
+        @apply transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-card;
     }
 
     .glass {
-        @apply border border-white/60 bg-white/70 backdrop-blur-xl;
+        @apply border border-ink-200/70 bg-white/85 backdrop-blur-md;
     }
 
     .glass-dark {
-        @apply border border-white/10 bg-ink-950/60 backdrop-blur-xl;
+        @apply border border-white/10 bg-brand-950/80 backdrop-blur-md;
     }
 
-    .section { @apply py-16 sm:py-20 lg:py-28; }
-    .section-tight { @apply py-12 sm:py-16; }
+    .section { @apply py-12 sm:py-16 lg:py-24; }
+    .section-tight { @apply py-10 sm:py-12; }
 
     /* ---------- Badges ---------- */
     .badge {
@@ -279,27 +286,26 @@
                font-semibold text-ink-600 ring-1 ring-ink-200;
     }
 
+    .badge-rose {
+        @apply inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-xs
+               font-semibold text-rose-700 ring-1 ring-rose-100;
+    }
+
     .badge-glass {
-        @apply inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1 text-xs
-               font-semibold text-ink-700 ring-1 ring-white/70 backdrop-blur;
+        @apply inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs
+               font-semibold text-ink-700 ring-1 ring-white/70 backdrop-blur-sm;
     }
 
     /* ---------- Typography helpers ---------- */
     .eyebrow {
-        @apply inline-flex items-center gap-2 rounded-full bg-brand-50 px-3.5 py-1.5
-               text-[11px] font-bold tracking-[0.14em] text-brand-700 uppercase ring-1 ring-brand-100;
+        @apply inline-flex items-center gap-2 text-[13px] font-semibold text-brand-700;
     }
 
     .heading-xl { @apply text-4xl font-extrabold sm:text-5xl lg:text-6xl; }
     .heading-lg { @apply text-3xl font-extrabold sm:text-4xl; }
     .heading-md { @apply text-2xl font-bold sm:text-3xl; }
 
-    .gradient-text {
-        @apply bg-clip-text text-transparent;
-        background-image: var(--gradient-brand);
-    }
-
-    .lede { @apply text-base leading-relaxed text-ink-500 sm:text-lg; }
+    .lede { @apply text-base leading-relaxed text-ink-600 sm:text-[17px]; }
 
     /* ---------- Decoration ---------- */
     .blob {
@@ -308,34 +314,38 @@
 
     .grid-lines {
         background-image:
-            linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
-            linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+            linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
         background-size: 56px 56px;
     }
 
     .dot-grid {
-        background-image: radial-gradient(circle at 1px 1px, rgb(79 70 229 / 0.16) 1px, transparent 0);
-        background-size: 22px 22px;
+        background-image: radial-gradient(circle at 1px 1px, rgb(42 103 82 / 0.08) 1px, transparent 0);
+        background-size: 26px 26px;
     }
 
     /* ---------- Forms ---------- */
     .field-label { @apply mb-1.5 block text-sm font-semibold text-ink-700; }
 
     .field {
-        @apply block h-12 w-full rounded-2xl border border-ink-200 bg-white px-4 text-sm
-               shadow-xs transition placeholder:text-ink-400
-               focus:border-brand-400 focus:ring-4 focus:ring-brand-500/12 focus:outline-none;
+        @apply block h-11 w-full rounded-xl border border-ink-200 bg-white px-4 text-sm
+               shadow-xs transition placeholder:text-ink-500
+               focus:border-brand-500 focus:ring-4 focus:ring-brand-500/12 focus:outline-none;
     }
 
-.field-icon {
-        @apply pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-400;
+    .field-icon {
+        @apply pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-500;
+    }
+
+    .field-static {
+        @apply flex h-11 w-full items-center rounded-xl border border-ink-100 bg-ink-50 px-4 text-sm text-ink-600;
     }
 
     .field-with-icon { @apply pl-11; }
 
     select.field {
         @apply cursor-pointer appearance-none bg-no-repeat pr-10;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236f7891' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236f7067' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
         background-position: right 0.9rem center;
         background-size: 1.05rem;
     }
@@ -355,35 +365,18 @@
     }
 
     .media-img {
-        @apply h-full w-full object-cover transition-transform duration-700 ease-out;
+        @apply h-full w-full object-cover transition-transform duration-500 ease-out;
     }
 
-    .group:hover .media-img { transform: scale(1.06); }
+    .group:hover .media-img { transform: scale(1.04); }
 
     .skeleton {
         @apply bg-linear-to-r from-ink-100 via-ink-50 to-ink-100 bg-[length:200%_100%] animate-shimmer;
     }
 
-    /* ---------- Scroll reveal (JS-driven, progressive enhancement) ----------
-       Only hides content when scripting is actually available, so the page
-       stays fully readable if the bundle fails to load. */
-    @media (scripting: enabled) {
-        .reveal {
-            /* Fallback: ensure visibility */
-            opacity: 1;
-            transform: none;
-        }
-        @media (scripting: enabled) {
-            .reveal {
-                opacity: 0;
-                transform: translateY(22px);
-                transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                            transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-                will-change: opacity, transform;
-            }
-            .reveal.is-visible { opacity: 1; transform: none; }
-        }
-    }
+    /* ---------- Scroll reveal (progressive enhancement) ---------- */
+    /* Keep content visible by default; the observer only adds a class. */
+    .reveal { opacity: 1; transform: none; }
 
     /* ---------- Marquee ---------- */
     .marquee-track {
@@ -422,7 +415,7 @@
     appearance: none;
     height: 6px;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--color-brand-500), var(--color-brand-400));
+    background: linear-gradient(90deg, var(--color-brand-500), var(--color-brand-300));
     outline: none;
 
     &::-webkit-slider-thumb {
@@ -432,7 +425,7 @@
         border-radius: 999px;
         background: #fff;
         border: 3px solid var(--color-brand-600);
-        box-shadow: 0 4px 10px rgb(16 24 40 / 0.22);
+        box-shadow: 0 4px 10px rgb(26 27 24 / 0.18);
         cursor: pointer;
         transition: transform 0.15s ease;
     }
@@ -449,17 +442,16 @@
     }
 }
 
-/* Thin utility for hiding scrollbars on chip rows */
 @utility no-scrollbar {
     scrollbar-width: none;
     &::-webkit-scrollbar { display: none; }
 }
 
 /* ==========================================================================
-   Flyer sheets — A5 print-ready promo cards
+   Flyer sheets - A5 print-ready promo cards
    ========================================================================== */
 .flyer-sheet {
-    @apply w-full rounded-3xl border border-ink-100 bg-white;
+    @apply w-full rounded-3xl border border-ink-200 bg-white;
     container-type: inline-size;
 }
 
@@ -477,7 +469,6 @@
     .print-page { page-break-after: always; break-after: page; }
     .print-page:last-child { page-break-after: auto; break-after: auto; }
 
-    /* One sheet per printed page, flush to the paper edges. */
     .print-page {
         width: auto;
         height: auto;

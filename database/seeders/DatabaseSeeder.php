@@ -13,7 +13,9 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             KosListingSeeder::class,
             ThriftProductSeeder::class,
+            MarketplaceArchiveSeeder::class,
             ImageSeeder::class,
+            DemoActivitySeeder::class,
         ]);
     }
 }

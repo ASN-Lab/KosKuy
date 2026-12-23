@@ -1,94 +1,178 @@
 @extends('layouts.app')
 
 @section('title', 'Dashboard Mahasiswa | KosKuy')
+@section('meta_description', 'Kelola booking kos dan riwayat pembelian barang thrift kamu di KosKuy.')
 
 @section('content')
-<div class="container-page py-12">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-            <span class="badge badge-brand mb-2">Mahasiswa / Pencari Kos</span>
-            <h1 class="heading-xl">Dashboard Mahasiswa</h1>
-            <p class="text-ink-500 mt-1">Kelola pengajuan booking kos dan riwayat pembelian barang thrift kamu.</p>
-        </div>
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button type="submit" class="btn btn-md btn-white">Keluar</button>
-        </form>
-    </div>
+    @php
+        $user = auth()->user();
+        $bookingCount = $user->bookings()->count();
+        $purchaseCount = $user->purchases()->count();
+        $activeBooking = $user->bookings()
+            ->with(['kos', 'payment'])
+            ->where('status', 'confirmed')
+            ->whereDate('booking_date', '<=', now()->toDateString())
+            ->orderByDesc('booking_date')
+            ->first();
+        $activeMonths = null;
+        if ($activeBooking && $activeBooking->booking_date) {
+            $activeStart = \Illuminate\Support\Carbon::parse($activeBooking->booking_date)->startOfDay();
+            $activeMonths = $activeStart->isPast() ? (int) floor($activeStart->diffInMonths(now())) : null;
+        }
+        $activePaymentMeta = [
+            'unpaid' => ['label' => 'Belum dibayar', 'class' => 'badge-ink'],
+            'pending_verification' => ['label' => 'Menunggu verifikasi', 'class' => 'badge-sun'],
+            'pending_pickup' => ['label' => 'Menunggu diambil', 'class' => 'badge-brand'],
+            'paid' => ['label' => 'Lunas', 'class' => 'badge-brand'],
+            'rejected' => ['label' => 'Ditolak', 'class' => 'badge-rose'],
+        ];
+    @endphp
 
-    {{-- Stats Row --}}
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="card p-5">
-            <div class="flex items-center gap-3">
-                <span class="grid size-10 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-                    <x-ui.icon name="building-office-2" class="size-5" />
-                </span>
-                <div>
-                    <p class="text-xs font-semibold text-ink-400">Total Booking</p>
-                    <p class="font-display text-2xl font-extrabold text-ink-900">{{ auth()->user()->bookings()->count() }}</p>
-                </div>
-            </div>
-        </div>
-        <div class="card p-5">
-            <div class="flex items-center gap-3">
-                <span class="grid size-10 place-items-center rounded-2xl bg-accent-50 text-accent-600">
-                    <x-ui.icon name="tag" class="size-5" />
-                </span>
-                <div>
-                    <p class="text-xs font-semibold text-ink-400">Pembelian Thrift</p>
-                    <p class="font-display text-2xl font-extrabold text-ink-900">{{ auth()->user()->purchases()->count() }}</p>
-                </div>
-            </div>
-        </div>
-        <div class="card p-5">
-            <div class="flex items-center gap-3">
-                <span class="grid size-10 place-items-center rounded-2xl bg-violet-50 text-violet-600">
-                    <x-ui.icon name="chat-bubble-oval-left" class="size-5" />
-                </span>
-                <div>
-                    <p class="text-xs font-semibold text-ink-400">Pesan Aktif</p>
-                    <p class="font-display text-2xl font-extrabold text-ink-900">Chat</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
-        <div class="card p-6 flex flex-col justify-between">
-            <div>
-                <div class="flex items-center gap-3">
-                    <span class="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-                        <x-ui.icon name="building-office-2" class="size-6" />
+    {{-- Header --}}
+    <section class="border-b border-ink-100 bg-white">
+        <div class="container-page py-9 sm:py-11">
+            <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center gap-4">
+                    <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-50 font-display text-lg font-extrabold text-brand-700">
+                        {{ initials($user->name) }}
                     </span>
                     <div>
-                        <h2 class="font-bold text-lg text-ink-900">Pengajuan Booking Kos</h2>
-                        <p class="text-xs text-ink-500">Cek status pengajuan sewa kamar kosmu</p>
+                        <span class="badge-brand">Mahasiswa / Pencari Kos</span>
+                        <h1 class="heading-md mt-2.5">Halo, {{ \Illuminate\Support\Str::before($user->name, ' ') }}</h1>
+                        <p class="mt-1 text-sm text-ink-500">Pantau booking kos dan belanja thrift kamu dari satu tempat.</p>
                     </div>
                 </div>
-                <p class="mt-4 text-sm text-ink-600">Kamu dapat melihat apakah booking kosmu sedang diproses, dikonfirmasi, atau dibatalkan oleh pemilik kos.</p>
-            </div>
-            <div class="mt-6">
-                <a href="{{ route('my-bookings') }}" class="btn btn-brand w-full">Lihat Riwayat Booking</a>
-            </div>
-        </div>
 
-        <div class="card p-6 flex flex-col justify-between">
-            <div>
-                <div class="flex items-center gap-3">
-                    <span class="grid size-12 place-items-center rounded-2xl bg-accent-50 text-accent-600">
-                        <x-ui.icon name="tag" class="size-6" />
-                    </span>
-                    <div>
-                        <h2 class="font-bold text-lg text-ink-900">Belanja Barang Thrift</h2>
-                        <p class="text-xs text-ink-500">Riwayat barang thrift yang pernah dibeli</p>
-                    </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="{{ route('kos.index') }}" class="btn btn-md btn-outline">
+                        <x-ui.icon name="magnifying-glass" class="size-4" />
+                        Cari kos
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-md btn-ghost">
+                            <x-ui.icon name="arrow-path" class="size-4" />
+                            Keluar
+                        </button>
+                    </form>
                 </div>
-                <p class="mt-4 text-sm text-ink-600">Lihat daftar barang bekas atau thrift berkualitas yang sudah berhasil kamu pesan dari penjual.</p>
-            </div>
-            <div class="mt-6">
-                <a href="{{ route('my-purchases') }}" class="btn btn-white w-full">Lihat Riwayat Belanja</a>
             </div>
         </div>
-    </div>
-</div>
+    </section>
+
+    <section class="section-tight">
+        <div class="container-page space-y-8">
+
+            {{-- Ringkasan --}}
+            <div class="grid gap-4 sm:grid-cols-3">
+                <a href="{{ route('my-bookings') }}" class="card card-hover block p-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="grid size-10 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                            <x-ui.icon name="building-office-2" class="size-5" />
+                        </span>
+                        <x-ui.icon name="arrow-up-right" class="size-4 text-ink-500" />
+                    </div>
+                    <p class="mt-4 font-display text-3xl font-extrabold text-ink-900">{{ $bookingCount }}</p>
+                    <p class="mt-0.5 text-[13px] font-semibold text-ink-500">Booking kos</p>
+                </a>
+
+                <a href="{{ route('my-purchases') }}" class="card card-hover block p-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="grid size-10 place-items-center rounded-xl bg-accent-50 text-accent-700">
+                            <x-ui.icon name="tag" class="size-5" />
+                        </span>
+                        <x-ui.icon name="arrow-up-right" class="size-4 text-ink-500" />
+                    </div>
+                    <p class="mt-4 font-display text-3xl font-extrabold text-ink-900">{{ $purchaseCount }}</p>
+                    <p class="mt-0.5 text-[13px] font-semibold text-ink-500">Barang thrift dibeli</p>
+                </a>
+
+                <a href="{{ route('messages.index') }}" class="card card-hover block p-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="grid size-10 place-items-center rounded-xl bg-sun-50 text-sun-700">
+                            <x-ui.icon name="chat-bubble-oval-left" class="size-5" />
+                        </span>
+                        <x-ui.icon name="arrow-up-right" class="size-4 text-ink-500" />
+                    </div>
+                    <p class="mt-4 font-display text-3xl font-extrabold text-ink-900">Chat</p>
+                    <p class="mt-0.5 text-[13px] font-semibold text-ink-500">Pesan dengan pemilik & penjual</p>
+                </a>
+            </div>
+
+            {{-- Kos aktif --}}
+            @if ($activeBooking && $activeBooking->kos)
+                @php
+                    $activePayment = $activeBooking->payment;
+                    $activePaymentItem = $activePayment
+                        ? ($activePaymentMeta[$activePayment->status] ?? ['label' => ucfirst($activePayment->status), 'class' => 'badge-ink'])
+                        : null;
+                @endphp
+                <article class="card p-6">
+                    <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                        <div class="flex items-start gap-4">
+                            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                                <x-ui.icon name="building-office-2" class="size-5.5" />
+                            </span>
+                            <div>
+                                <span class="eyebrow">Kos aktif</span>
+                                <h2 class="mt-1 text-lg font-extrabold text-ink-900">{{ $activeBooking->kos->title }}</h2>
+                                <p class="mt-1 text-sm text-ink-500">{{ $activeBooking->kos->address }}</p>
+                                <div class="mt-3 flex flex-wrap items-center gap-2">
+                                    <span class="badge-brand">
+                                        <x-ui.icon name="calendar-days" class="size-3.5" />
+                                        {{ $activeMonths !== null && $activeMonths >= 1 ? 'Sudah ' . $activeMonths . ' bulan tinggal' : 'Baru mulai tinggal' }}
+                                    </span>
+                                    @if ($activePaymentItem)
+                                        <span class="{{ $activePaymentItem['class'] }}">Pembayaran: {{ $activePaymentItem['label'] }}</span>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                        <a href="{{ route('my-bookings') }}" class="btn btn-md btn-outline self-start sm:self-auto">
+                            Lihat riwayat booking
+                        </a>
+                    </div>
+                </article>
+            @endif
+
+            {{-- Menu utama --}}
+            <div class="grid gap-6 md:grid-cols-2">
+                <article class="card flex flex-col p-6 sm:p-7">
+                    <span class="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                        <x-ui.icon name="building-office-2" class="size-5.5" />
+                    </span>
+                    <h2 class="mt-4 text-lg font-extrabold text-ink-900">Booking kos</h2>
+                    <p class="mt-1.5 flex-1 text-sm leading-relaxed text-ink-600">
+                        Cek status pengajuan sewa kamar kosmu: sedang diproses, dikonfirmasi, atau dibatalkan oleh pemilik.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <a href="{{ route('my-bookings') }}" class="btn btn-md btn-primary">
+                            Lihat riwayat booking
+                        </a>
+                        <a href="{{ route('kos.index') }}" class="btn btn-md btn-outline">
+                            Jelajahi kos
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card flex flex-col p-6 sm:p-7">
+                    <span class="grid size-11 place-items-center rounded-xl bg-accent-50 text-accent-700">
+                        <x-ui.icon name="tag" class="size-5.5" />
+                    </span>
+                    <h2 class="mt-4 text-lg font-extrabold text-ink-900">Belanja thrift</h2>
+                    <p class="mt-1.5 flex-1 text-sm leading-relaxed text-ink-600">
+                        Lihat barang bekas berkualitas yang sudah kamu pesan dari penjual, lengkap dengan status pesanannya.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <a href="{{ route('my-purchases') }}" class="btn btn-md btn-primary">
+                            Lihat riwayat belanja
+                        </a>
+                        <a href="{{ route('thrift.index') }}" class="btn btn-md btn-outline">
+                            Katalog thrift
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
 @endsection

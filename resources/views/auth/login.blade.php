@@ -5,14 +5,12 @@
 
 @section('form')
 
-    <div class="text-center">
-        <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-            <x-ui.icon name="lock-closed" class="size-6" />
-        </span>
-        <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-ink-900">Masuk ke KosKuy</h1>
-        <p class="mt-2 text-sm text-ink-500">
+    <div>
+        <span class="eyebrow">Selamat datang kembali</span>
+        <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-[34px]">Masuk ke KosKuy</h1>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink-500">
             Belum punya akun?
-            <a href="{{ route('register') }}" class="font-bold text-brand-700 hover:underline">Daftar gratis</a>
+            <a href="{{ route('register') }}" class="font-bold text-brand-700 hover:underline">Daftar</a>
         </p>
     </div>
 
@@ -42,9 +40,7 @@
         </div>
 
         <div x-data="{ show: false }">
-            <div class="flex items-center justify-between">
-                <label for="password" class="field-label">Password</label>
-            </div>
+            <label for="password" class="field-label">Password</label>
 
             <div class="relative">
                 <x-ui.icon name="key" class="field-icon" />
@@ -54,14 +50,14 @@
                     name="password"
                     required
                     autocomplete="current-password"
-                    placeholder="Minimal 8 karakter"
+                    placeholder="Masukkan password"
                     @error('password') aria-invalid="true" @enderror
                     class="field field-with-icon pr-12 @error('password') !border-rose-400 !ring-rose-500/15 @enderror"
                 >
                 <button
                     type="button"
                     @click="show = !show"
-                    class="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1.5 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700"
+                    class="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1.5 text-ink-500 transition hover:bg-ink-100 hover:text-ink-700"
                     :aria-label="show ? 'Sembunyikan password' : 'Tampilkan password'"
                 >
                     <x-ui.icon name="eye" class="size-4.5" x-show="!show" />
@@ -85,19 +81,19 @@
         </label>
 
         <button type="submit" class="btn btn-lg btn-primary w-full">
-            <x-ui.icon name="arrow-right" class="size-5" />
             Masuk
+            <x-ui.icon name="arrow-right" class="size-4.5" />
         </button>
     </form>
 
-    <div class="mt-8 rounded-2xl border border-brand-100 bg-brand-50/60 p-4">
-        <p class="flex items-start gap-2.5 text-[13px] leading-relaxed text-brand-800">
+    @if (config('koskuy.contact.email'))
+        <p class="mt-7 flex items-start gap-2.5 border-t border-ink-100 pt-5 text-[13px] leading-relaxed text-ink-500">
             <x-ui.icon name="information-circle" class="mt-0.5 size-4 shrink-0" />
             <span>
                 Lupa password? Fitur reset password akan segera hadir. Sementara ini, hubungi
-                <a href="mailto:{{ config('koskuy.contact.email') }}" class="font-bold underline">{{ config('koskuy.contact.email') }}</a>.
+                <a href="mailto:{{ config('koskuy.contact.email') }}" class="font-semibold text-brand-700 hover:underline">{{ config('koskuy.contact.email') }}</a>.
             </span>
         </p>
-    </div>
+    @endif
 
 @endsection

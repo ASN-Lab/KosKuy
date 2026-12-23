@@ -38,7 +38,10 @@ class StudentController extends Controller
 
     public function bookings()
     {
-        $bookings = auth()->user()->bookings()->with('kos')->latest()->get();
+        $bookings = auth()->user()->bookings()
+            ->with(['kos', 'payment'])
+            ->latest()
+            ->get();
 
         return view('student.bookings', compact('bookings'));
     }
@@ -46,7 +49,7 @@ class StudentController extends Controller
     public function purchases()
     {
         $purchases = ThriftProduct::where('buyer_id', auth()->id())
-            ->with('seller')
+            ->with(['seller', 'category', 'images', 'payment'])
             ->latest()
             ->get();
 
