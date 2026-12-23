@@ -41,7 +41,8 @@ class PaymentForm
                                 Payment::METHOD_TRANSFER => 'Transfer Bank',
                                 Payment::METHOD_CASH => 'Tunai di Tempat (COD)',
                             ])
-                            ->readOnly(),
+                            ->disabled()
+                            ->dehydrated(false),
                     ]),
 
                 Section::make('Bukti Pembayaran')
@@ -50,7 +51,8 @@ class PaymentForm
                             ->label('Bukti Transfer')
                             ->image()
                             ->directory('payment-proofs')
-                            ->readOnly(fn ($context) => $context === 'edit'),
+                            ->disabled(fn ($context) => $context === 'edit')
+                            ->dehydrated(fn ($context) => $context !== 'edit'),
                     ])
                     ->visible(fn ($get) => $get('method') === Payment::METHOD_TRANSFER),
 

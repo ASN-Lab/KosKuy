@@ -35,8 +35,9 @@ class UserForm
                         Select::make('role')
                             ->label('Peran')
                             ->options([
-                                'student' => 'Siswa',
-                                'owner' => 'Pemilik Kos/Thrift',
+                                'student' => 'Mahasiswa',
+                                'owner' => 'Pemilik Kos',
+                                'seller' => 'Penjual Thrift',
                                 'admin' => 'Administrator',
                             ])
                             ->default('student')
@@ -49,10 +50,10 @@ class UserForm
                             ->minLength(8)
                             ->required(fn (string $context): bool => $context === 'create'),
                     ]),
-                Section::make('Informasi Rekening (Untuk Owner)')
-                    ->description('Data ini digunakan untuk menerima transfer pembayaran dari penyewa.')
+                Section::make('Informasi Rekening (Untuk Pemilik Kos / Penjual)')
+                    ->description('Data ini digunakan untuk menerima transfer pembayaran dari penyewa atau pembeli.')
                     ->columns(3)
-                    ->visible(fn ($get) => $get('role') === 'owner')
+                    ->visible(fn ($get) => in_array($get('role'), ['owner', 'seller'], true))
                     ->schema([
                         TextInput::make('bank_name')
                             ->label('Nama Bank')

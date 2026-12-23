@@ -11,10 +11,10 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@koskuy.id'],
+            ['email' => 'admin@koskuy.web.id'],
             [
                 'name' => 'Admin KosKuy',
-                'password' => Hash::make('admin123'),
+                'password' => Hash::make('password123'),
                 'phone' => '08111111111',
                 'role' => 'admin',
             ]
@@ -23,26 +23,26 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'owner@koskuy.id'],
             [
-                'name' => 'Pemilik Kos Maju Jaya',
+                'name' => 'Hendra Wijaya',
                 'password' => Hash::make('owner123'),
                 'phone' => '08978889402',
                 'role' => 'owner',
                 'bank_name' => 'BCA',
                 'bank_number' => '1234567890',
-                'bank_holder' => 'Pemilik Kos Maju Jaya',
+                'bank_holder' => 'Hendra Wijaya',
             ]
         );
 
         User::updateOrCreate(
             ['email' => 'seller@koskuy.id'],
             [
-                'name' => 'Seller Thrift KosKuy',
+                'name' => 'Nadia Puspitasari',
                 'password' => Hash::make('seller123'),
                 'phone' => '081234567890',
                 'role' => 'seller',
                 'bank_name' => 'BRI',
                 'bank_number' => '0987654321',
-                'bank_holder' => 'Seller Thrift KosKuy',
+                'bank_holder' => 'Nadia Puspitasari',
             ]
         );
 
@@ -72,6 +72,50 @@ class UserSeeder extends Seeder
                 'name' => 'Rangga Pratama',
                 'password' => Hash::make('mahasiswa123'),
                 'phone' => '081377889402',
+                'role' => 'student',
+            ]
+        );
+
+        // Akun tambahan untuk data arsip marketplace production.
+        User::updateOrCreate(
+            ['email' => 'asnii@koskuy.id'],
+            [
+                'name' => 'asnii',
+                'password' => Hash::make('owner123'),
+                'phone' => '0895326751161',
+                'role' => 'owner',
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'kkn@koskuy.id'],
+            [
+                'name' => 'KKN',
+                'password' => Hash::make('owner123'),
+                'phone' => '08133107346543',
+                'role' => 'owner',
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'kopi@koskuy.id'],
+            [
+                'name' => 'Kopi',
+                'password' => Hash::make('seller123'),
+                'phone' => '081345346345',
+                'role' => 'seller',
+                'bank_name' => 'DANA',
+                'bank_number' => '081345346345',
+                'bank_holder' => 'Kopi',
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'musa@koskuy.id'],
+            [
+                'name' => 'musa',
+                'password' => Hash::make('mahasiswa123'),
+                'phone' => '081200000000',
                 'role' => 'student',
             ]
         );

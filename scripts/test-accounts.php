@@ -7,12 +7,16 @@ $kernel->bootstrap();
 use App\Models\User;
 
 $map = [
-    'admin@koskuy.id' => 'admin123',
+    'admin@koskuy.web.id' => 'password123',
     'owner@koskuy.id' => 'owner123',
     'seller@koskuy.id' => 'seller123',
     'asn.labs1210@gmail.com' => 'student123',
     'refasya.audrey.mukhni@students.untidar.ac.id' => 'student123',
     'mahasiswa@koskuy.id' => 'mahasiswa123',
+    'asnii@koskuy.id' => 'owner123',
+    'kkn@koskuy.id' => 'owner123',
+    'kopi@koskuy.id' => 'seller123',
+    'musa@koskuy.id' => 'mahasiswa123',
 ];
 
 printf("%-9s %-48s %s\n", 'ROLE', 'EMAIL', 'PASSWORD');
