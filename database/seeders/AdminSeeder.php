@@ -14,7 +14,7 @@ class AdminSeeder extends Seeder
             ['email' => 'admin@koskuy.web.id'],
             [
                 'name' => 'Admin KosKuy',
-                'password' => Hash::make('password12'),
+                'password' => Hash::make('admin12'),
                 'role' => 'admin',
                 'phone' => '08000000000',
             ]

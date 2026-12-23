@@ -7,7 +7,7 @@ $kernel->bootstrap();
 use App\Models\User;
 
 $map = [
-    'admin@koskuy.web.id' => 'password12',
+    'admin@koskuy.web.id' => 'admin12',
     'owner@koskuy.id' => 'owner123',
     'seller@koskuy.id' => 'seller123',
     'asn.labs1210@gmail.com' => 'student123',
