@@ -19,7 +19,7 @@ class DemoAccountsSeeder extends Seeder
             [
                 'name' => 'Admin',
                 'role' => 'admin',
-                'password' => bcrypt('password12'),
+                'password' => bcrypt('admin12'),
                 'email_verified_at' => now(),
             ]
         );

@@ -50,7 +50,7 @@ Platform marketplace kos & barang bekas (thrift) mahasiswa. Fitur utama: katalog
 
 ## Akses
 - **Web publik:** `/`
-- **Admin panel:** `/admin` (login `admin@koskuy.web.id` / `password12`)
+- **Admin panel:** `/admin` (login `admin@koskuy.web.id` / `admin12`)
 - **Dashboard Owner:** `/owner/dashboard`
 - **Dashboard Seller:** `/seller/dashboard`
 - **API base:** `/api/v1`
@@ -58,7 +58,7 @@ Platform marketplace kos & barang bekas (thrift) mahasiswa. Fitur utama: katalog
 ## Akun Demo (Seeder)
 | Role | Email | Password | Isi demo |
 | --- | --- | --- | --- |
-| Admin | `admin@koskuy.web.id` | `password12` | Panel admin Filament |
+| Admin | `admin@koskuy.web.id` | `admin12` | Panel admin Filament |
 | Owner | `owner@koskuy.id` | `owner123` | Hendra Wijaya — 8 listing kos nyata di Kota Magelang, kamar, fasilitas, monitoring, dan booking masuk dari Rangga |
 | Seller | `seller@koskuy.id` | `seller123` | Nadia Puspitasari — mahasiswa yang pindah kos, 6 produk thrift (4 aktif, 2 terjual), pesan dengan pembeli |
 | Student | `mahasiswa@koskuy.id` | `mahasiswa123` | Rangga Pratama - booking aktif di Kost Primer DuKoTu (sudah 4 bulan tinggal), pembayaran, booking menunggu, chat, dan 2 pembelian thrift |
