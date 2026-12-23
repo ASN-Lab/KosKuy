@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (app()->runningUnitTests()) {
+            return;
+        }
+
         // Panggil DatabaseSeeder yang sudah ada di repo
         // DatabaseSeeder ini akan memanggil UserSeeder, AdminSeeder, dst
         $seeder = new \Database\Seeders\DatabaseSeeder();
